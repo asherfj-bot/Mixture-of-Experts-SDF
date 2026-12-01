@@ -1,0 +1,15 @@
+{
+ "shape": "400237",
+ "variant": "v3_top8_tangent_local",
+ "seed": 0,
+ "steps": 3000,
+ "best_step": 3000,
+ "params": 76706,
+ "train_seconds": 61.79307460784912,
+ "val": {
+  "mae": 0.004101114813238382,
+  "near_mae": 0.0037193952593952417,
+  "far_mae": 0.004309292882680893,
+  "sign_acc": 0.9461669921875
+ }
+}
