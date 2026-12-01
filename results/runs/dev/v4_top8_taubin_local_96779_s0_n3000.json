@@ -1,0 +1,15 @@
+{
+ "shape": "96779",
+ "variant": "v4_top8_taubin_local",
+ "seed": 0,
+ "steps": 3000,
+ "best_step": 3000,
+ "params": 76706,
+ "train_seconds": 58.0680296421051,
+ "val": {
+  "mae": 0.006835890002548695,
+  "near_mae": 0.0070243277586996555,
+  "far_mae": 0.006705912761390209,
+  "sign_acc": 0.9010009765625
+ }
+}

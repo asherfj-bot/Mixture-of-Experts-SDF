@@ -1,0 +1,80 @@
+v5_K512_w103 69880 {'test_mae_rerun_minus_stored': 0.0, 'val_mae': 0.001317, 'beta': 84.044495, 'd1_median': 0.109856, 'dlast_median': 0.204775, 'qk_over_dist_spread': 4.706807, 'dominant_not_nearest': 0.709961, 'mae_full': 0.001317, 'mae_drop_qk_at_inference': 0.032628, 'near_mae_full': 0.001353, 'near_mae_drop_qk_at_inference': 0.011127, 'n_eff': 1.733184, 'w_nearest': 0.087791, 'w_last_mean': 0.052562, 'n_boundary': 6974, 'jump_median': 2.6e-05, 'jump_p90': 0.001301, 'jump_frac_gt_1e-4': 0.364927, 'big_jump_size_ratio_at_10x_smaller_step': 0.997873, 'ctrl_median': 9e-06, 'ctrl_p90': 1.8e-05, 'eik_near': 0.09998, 'eik_all': 0.053764, 'queries_per_s': 70750.139233}
+v5_K512_w103 51808 {'test_mae_rerun_minus_stored': 0.0, 'val_mae': 0.001136, 'beta': 80.735031, 'd1_median': 0.158632, 'dlast_median': 0.190389, 'qk_over_dist_spread': 7.76447, 'dominant_not_nearest': 0.87915, 'mae_full': 0.001136, 'mae_drop_qk_at_inference': 0.018381, 'near_mae_full': 0.001155, 'near_mae_drop_qk_at_inference': 0.004718, 'n_eff': 2.370286, 'w_nearest': 0.027566, 'w_last_mean': 0.11377, 'n_boundary': 6783, 'jump_median': 0.000172, 'jump_p90': 0.001815, 'jump_frac_gt_1e-4': 0.579537, 'big_jump_size_ratio_at_10x_smaller_step': 0.998895, 'ctrl_median': 1e-05, 'ctrl_p90': 1.8e-05, 'eik_near': 0.092642, 'eik_all': 0.04163, 'queries_per_s': 76891.770328}
+v5_K512_w103 400237 {'test_mae_rerun_minus_stored': 0.0, 'val_mae': 0.001094, 'beta': 80.591621, 'd1_median': 0.1716, 'dlast_median': 0.195759, 'qk_over_dist_spread': 13.573826, 'dominant_not_nearest': 0.851807, 'mae_full': 0.001094, 'mae_drop_qk_at_inference': 0.029684, 'near_mae_full': 0.001358, 'near_mae_drop_qk_at_inference': 0.007082, 'n_eff': 2.272909, 'w_nearest': 0.026308, 'w_last_mean': 0.113217, 'n_boundary': 6590, 'jump_median': 0.000159, 'jump_p90': 0.001532, 'jump_frac_gt_1e-4': 0.561608, 'big_jump_size_ratio_at_10x_smaller_step': 0.999203, 'ctrl_median': 9e-06, 'ctrl_p90': 1.8e-05, 'eik_near': 0.171332, 'eik_all': 0.064838, 'queries_per_s': 73863.109847}
+v5_K512_w103 105414 {'test_mae_rerun_minus_stored': 0.0, 'val_mae': 0.000942, 'beta': 83.703499, 'd1_median': 0.10872, 'dlast_median': 0.210336, 'qk_over_dist_spread': 5.54423, 'dominant_not_nearest': 0.600342, 'mae_full': 0.000942, 'mae_drop_qk_at_inference': 0.031677, 'near_mae_full': 0.000873, 'near_mae_drop_qk_at_inference': 0.015969, 'n_eff': 2.040328, 'w_nearest': 0.225062, 'w_last_mean': 0.038831, 'n_boundary': 7052, 'jump_median': 5.4e-05, 'jump_p90': 0.00087, 'jump_frac_gt_1e-4': 0.416052, 'big_jump_size_ratio_at_10x_smaller_step': 0.998046, 'ctrl_median': 1e-05, 'ctrl_p90': 1.8e-05, 'eik_near': 0.104269, 'eik_all': 0.053026, 'queries_per_s': 77174.012396}
+v5_K512_w103 1036318 {'test_mae_rerun_minus_stored': 0.0, 'val_mae': 0.001998, 'beta': 83.570717, 'd1_median': 0.099231, 'dlast_median': 0.206235, 'qk_over_dist_spread': 1.452086, 'dominant_not_nearest': 0.584717, 'mae_full': 0.001998, 'mae_drop_qk_at_inference': 0.021531, 'near_mae_full': 0.002312, 'near_mae_drop_qk_at_inference': 0.008402, 'n_eff': 2.669511, 'w_nearest': 0.243768, 'w_last_mean': 0.037967, 'n_boundary': 7134, 'jump_median': 0.000236, 'jump_p90': 0.002212, 'jump_frac_gt_1e-4': 0.608775, 'big_jump_size_ratio_at_10x_smaller_step': 0.998417, 'ctrl_median': 9e-06, 'ctrl_p90': 1.7e-05, 'eik_near': 0.13481, 'eik_all': 0.082833, 'queries_per_s': 76482.561757}
+v5_K512_w103 96779 {'test_mae_rerun_minus_stored': 0.0, 'val_mae': 0.001811, 'beta': 82.653259, 'd1_median': 0.113241, 'dlast_median': 0.200524, 'qk_over_dist_spread': 4.083583, 'dominant_not_nearest': 0.579468, 'mae_full': 0.001811, 'mae_drop_qk_at_inference': 0.037181, 'near_mae_full': 0.002183, 'near_mae_drop_qk_at_inference': 0.011235, 'n_eff': 2.450233, 'w_nearest': 0.251333, 'w_last_mean': 0.037345, 'n_boundary': 7057, 'jump_median': 0.000227, 'jump_p90': 0.001801, 'jump_frac_gt_1e-4': 0.623069, 'big_jump_size_ratio_at_10x_smaller_step': 0.999464, 'ctrl_median': 9e-06, 'ctrl_p90': 1.8e-05, 'eik_near': 0.200801, 'eik_all': 0.093435, 'queries_per_s': 79616.12626}
+== v5_K512_w103: mean over shapes
+   test_mae_rerun_minus_stored      0
+   val_mae                          0.00138311
+   beta                             82.5498
+   d1_median                        0.12688
+   dlast_median                     0.201336
+   qk_over_dist_spread              6.1875
+   dominant_not_nearest             0.700907
+   mae_full                         0.00138311
+   mae_drop_qk_at_inference         0.0285137
+   near_mae_full                    0.00153886
+   near_mae_drop_qk_at_inference    0.00975565
+   n_eff                            2.25608
+   w_nearest                        0.143638
+   w_last_mean                      0.0656155
+   n_boundary                       6931.67
+   jump_median                      0.000145928
+   jump_p90                         0.00158856
+   jump_frac_gt_1e-4                0.525661
+   big_jump_size_ratio_at_10x_smaller_step 0.99865
+   ctrl_median                      9.30911e-06
+   ctrl_p90                         1.76956e-05
+   eik_near                         0.133972
+   eik_all                          0.0649209
+   queries_per_s                    75796.3
+B0_wide 69880 {'test_mae_rerun_minus_stored': 0.0, 'val_mae': 0.002466, 'eik_near': 0.139047, 'eik_all': 0.082153, 'queries_per_s': 658093.113347}
+B0_wide 51808 {'test_mae_rerun_minus_stored': 0.0, 'val_mae': 0.002206, 'eik_near': 0.113611, 'eik_all': 0.058307, 'queries_per_s': 642299.482326}
+B0_wide 400237 {'test_mae_rerun_minus_stored': 0.0, 'val_mae': 0.001884, 'eik_near': 0.215588, 'eik_all': 0.089253, 'queries_per_s': 657112.571797}
+B0_wide 105414 {'test_mae_rerun_minus_stored': 0.0, 'val_mae': 0.002064, 'eik_near': 0.110136, 'eik_all': 0.070103, 'queries_per_s': 640831.904949}
+B0_wide 1036318 {'test_mae_rerun_minus_stored': 0.0, 'val_mae': 0.002521, 'eik_near': 0.156302, 'eik_all': 0.099048, 'queries_per_s': 663121.089659}
+B0_wide 96779 {'test_mae_rerun_minus_stored': 0.0, 'val_mae': 0.003377, 'eik_near': 0.157246, 'eik_all': 0.085234, 'queries_per_s': 668806.160595}
+== B0_wide: mean over shapes
+   test_mae_rerun_minus_stored      0
+   val_mae                          0.00241963
+   eik_near                         0.148655
+   eik_all                          0.0806829
+   queries_per_s                    655044
+B0_wide_cosine 69880 {'val_mae': 0.001719, 'eik_near': 0.135988, 'eik_all': 0.080589, 'queries_per_s': 652665.119613}
+B0_wide_cosine 51808 {'val_mae': 0.001267, 'eik_near': 0.109145, 'eik_all': 0.056523, 'queries_per_s': 650753.36896}
+B0_wide_cosine 400237 {'val_mae': 0.000992, 'eik_near': 0.189718, 'eik_all': 0.078023, 'queries_per_s': 630264.748508}
+B0_wide_cosine 105414 {'val_mae': 0.00117, 'eik_near': 0.094251, 'eik_all': 0.062379, 'queries_per_s': 652022.064323}
+B0_wide_cosine 1036318 {'val_mae': 0.002069, 'eik_near': 0.154136, 'eik_all': 0.098204, 'queries_per_s': 664444.524743}
+B0_wide_cosine 96779 {'val_mae': 0.002766, 'eik_near': 0.131218, 'eik_all': 0.07396, 'queries_per_s': 673869.302916}
+== B0_wide_cosine: mean over shapes
+   val_mae                          0.00166394
+   eik_near                         0.135743
+   eik_all                          0.0749464
+   queries_per_s                    654003
+C6_K2048_c8 69880 {'val_mae': 0.000883, 'beta': 80.0, 'd1_median': 0.096097, 'dlast_median': 0.117664, 'qk_over_dist_spread': 12.527839, 'dominant_not_nearest': 0.650024, 'n_eff': 1.79132, 'w_nearest': 0.218553, 'w_last_mean': 0.144501, 'n_boundary': 7106, 'jump_median': 2e-06, 'jump_p90': 2e-05, 'jump_frac_gt_1e-4': 0.027442, 'big_jump_size_ratio_at_10x_smaller_step': 0.114042, 'ctrl_median': 1e-05, 'ctrl_p90': 1.8e-05, 'eik_near': 0.154331, 'eik_all': 0.078082, 'queries_per_s': 72504.939908}
+C6_K2048_c8 51808 {'val_mae': 0.000496, 'beta': 80.0, 'd1_median': 0.156033, 'dlast_median': 0.162267, 'qk_over_dist_spread': 43.404087, 'dominant_not_nearest': 0.740234, 'n_eff': 1.798456, 'w_nearest': 0.134771, 'w_last_mean': 0.19954, 'n_boundary': 6695, 'jump_median': 1e-06, 'jump_p90': 2e-05, 'jump_frac_gt_1e-4': 0.036445, 'big_jump_size_ratio_at_10x_smaller_step': 0.116158, 'ctrl_median': 1e-05, 'ctrl_p90': 1.8e-05, 'eik_near': 0.09025, 'eik_all': 0.048394, 'queries_per_s': 66047.32252}
+C6_K2048_c8 400237 {'val_mae': 0.000609, 'beta': 80.0, 'd1_median': 0.17023, 'dlast_median': 0.173376, 'qk_over_dist_spread': 50.974609, 'dominant_not_nearest': 0.710327, 'n_eff': 1.891341, 'w_nearest': 0.161374, 'w_last_mean': 0.184404, 'n_boundary': 6616, 'jump_median': 2e-06, 'jump_p90': 2.2e-05, 'jump_frac_gt_1e-4': 0.032044, 'big_jump_size_ratio_at_10x_smaller_step': 0.110423, 'ctrl_median': 1e-05, 'ctrl_p90': 1.8e-05, 'eik_near': 0.283154, 'eik_all': 0.109528, 'queries_per_s': 72603.088509}
+C6_K2048_c8 105414 {'val_mae': 0.000808, 'beta': 80.0, 'd1_median': 0.090097, 'dlast_median': 0.117584, 'qk_over_dist_spread': 4.598258, 'dominant_not_nearest': 0.47876, 'n_eff': 2.357462, 'w_nearest': 0.398771, 'w_last_mean': 0.103171, 'n_boundary': 7257, 'jump_median': 2e-06, 'jump_p90': 1.2e-05, 'jump_frac_gt_1e-4': 0.002756, 'big_jump_size_ratio_at_10x_smaller_step': 0.097859, 'ctrl_median': 1e-05, 'ctrl_p90': 1.8e-05, 'eik_near': 0.088547, 'eik_all': 0.047548, 'queries_per_s': 69861.453447}
+C6_K2048_c8 1036318 {'val_mae': 0.001692, 'beta': 80.0, 'd1_median': 0.0841, 'dlast_median': 0.109181, 'qk_over_dist_spread': 9.535832, 'dominant_not_nearest': 0.564697, 'n_eff': 1.926029, 'w_nearest': 0.338841, 'w_last_mean': 0.131519, 'n_boundary': 7036, 'jump_median': 3e-06, 'jump_p90': 2.2e-05, 'jump_frac_gt_1e-4': 0.032405, 'big_jump_size_ratio_at_10x_smaller_step': 0.118381, 'ctrl_median': 1e-05, 'ctrl_p90': 1.8e-05, 'eik_near': 0.166684, 'eik_all': 0.129129, 'queries_per_s': 70902.336351}
+C6_K2048_c8 96779 {'val_mae': 0.001487, 'beta': 80.0, 'd1_median': 0.100909, 'dlast_median': 0.121481, 'qk_over_dist_spread': 5.728809, 'dominant_not_nearest': 0.446045, 'n_eff': 2.377748, 'w_nearest': 0.426483, 'w_last_mean': 0.091319, 'n_boundary': 7071, 'jump_median': 3e-06, 'jump_p90': 1.2e-05, 'jump_frac_gt_1e-4': 0.001838, 'big_jump_size_ratio_at_10x_smaller_step': 0.093339, 'ctrl_median': 1e-05, 'ctrl_p90': 1.8e-05, 'eik_near': 0.156801, 'eik_all': 0.085929, 'queries_per_s': 67118.807807}
+== C6_K2048_c8: mean over shapes
+   val_mae                          0.000995927
+   beta                             80
+   d1_median                        0.116244
+   dlast_median                     0.133592
+   qk_over_dist_spread              21.1282
+   dominant_not_nearest             0.598348
+   n_eff                            2.02373
+   w_nearest                        0.279799
+   w_last_mean                      0.142409
+   n_boundary                       6963.5
+   jump_median                      2.04643e-06
+   jump_p90                         1.78459e-05
+   jump_frac_gt_1e-4                0.0221549
+   big_jump_size_ratio_at_10x_smaller_step 0.108367
+   ctrl_median                      9.79782e-06
+   ctrl_p90                         1.80884e-05
+   eik_near                         0.156628
+   eik_all                          0.0831018
+   queries_per_s                    69839.7
