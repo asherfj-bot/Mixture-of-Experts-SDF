@@ -1,0 +1,11 @@
+# Datasets, meshes and model weights stay local (see README for how to rebuild them)
+data/
+*.npz
+*.stl
+*.pt
+
+# Python and run logs
+__pycache__/
+*.pyc
+.venv/
+results/runs/**/log.txt
