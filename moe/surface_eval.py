@@ -16,10 +16,13 @@ and the surfaces extracted by reconstruct.py. For each dev shape and model:
                       draws): values inside +-mmd2_band are at the sampling-noise level.
 
 Writes $SDF_RUNS/surface/metrics.json, results/surface_metrics.txt and results/figures/*.png.
-usage: python moe/surface_eval.py [--reuse-metrics] [--no-figures] [--dashboard DIR]
+usage: python moe/surface_eval.py [--reuse-metrics] [--no-figures] [--dashboard DIR] [--model-figures MODEL_ID DIR]
   --reuse-metrics   read the metrics from $SDF_RUNS/surface/metrics.json instead of recomputing them
   --no-figures      skip the per-shape surface pictures
   --dashboard DIR   also write the dashboard's data files to DIR
+  --model-figures MODEL_ID DIR
+                    also draw one model's pictures for its page (true vs that model on each shape, and an
+                    overview of all six) into DIR, relative to the repo; MODEL_ID is mlp, mlp_cos, current or c6
 """
 import json
 import os
@@ -44,6 +47,7 @@ from sdf_baseline.data import load_dataset  # noqa: E402
 
 MODELS = [("B0_wide", "mlp", "MLP, 74k params"), ("B0_wide_cosine", "mlp_cos", "MLP, 74k params, cosine LR"),
           ("v5_K512_w103", "current", "Current model"), ("C6_K2048_c8", "c6", "C6 (recommended)")]
+OWNER = {"mlp": "the MLP", "mlp_cos": "the cosine-LR MLP", "current": "the current model", "c6": "C6"}
 SHORT = {"69880": "FIBIAC computer", "51808": "MotorBoat V8", "400237": "Noisemaker",
          "105414": "Advent calendar", "1036318": "Toyota 22RE engine", "96779": "Rocket engine"}
 N_EVAL, N_MMD, SIGMA, TAUS = 20000, 8192, 0.02, (0.01, 0.005)
@@ -141,12 +145,15 @@ def n_render(mesh):
     return int(np.clip(mesh.area * 120_000, 400_000, 1_400_000))
 
 
-def view_fit(points, long_side=480, margin=0.05):
+def view_fit(points, long_side=480, margin=0.05, square=False):
     """Image size and screen transform that fit the shape's projection in the dashboard's view."""
     M = view_matrix()
     v = points @ M.T
     lo, hi = v[:, [0, 2]].min(0), v[:, [0, 2]].max(0)
     ext = hi - lo
+    if square:                                             # same-size cells for a grid of shapes
+        return {"M": M, "s": (1 - 2 * margin) * long_side / ext.max(), "c": (lo + hi) / 2,
+                "W": long_side, "H": long_side, "tall": False}
     aspect = ext[1] / ext[0]
     tall = aspect > 1.6                                    # tall: portrait panels in one row
     if tall:
@@ -243,6 +250,92 @@ def shape_figure(shape, true, gens, rows):
     plt.close(fig)
 
 
+EXPLAIN_ONE = ("The coloured surface is where the model's predicted distance is 0, extracted with marching cubes "
+               "at 192³. Chamfer: mean distance between the two surfaces (lower is better). F-score: share of both "
+               "surfaces within 0.01 of the other (higher is better). Shapes are scaled so their longest side is 1.6.")
+
+
+def colour_key(fig, fw, fh, y_top, text):
+    """The distance colour bar and an explanation below it, starting y_top inches above the bottom.
+
+    Returns the height in inches that it needs."""
+    fig.text(0.05 / fw, y_top / fh, "Distance to the true surface", fontsize=9.5, color=INK, va="top")
+    cax = fig.add_axes([0.05 / fw, (y_top - 0.42) / fh, min(2.6, fw - 0.3) / fw, 0.13 / fh])
+    bar = fig.colorbar(plt.cm.ScalarMappable(cmap=RAMP, norm=plt.Normalize(0, ERR_CAP)), cax=cax,
+                       orientation="horizontal")
+    bar.set_ticks([0, ERR_CAP / 2, ERR_CAP])
+    bar.set_ticklabels(["0", f"{ERR_CAP / 2:g}", f"{ERR_CAP:g} or more"])
+    bar.ax.tick_params(labelsize=8.5, colors=INK2, length=0)
+    bar.outline.set_visible(False)
+    fig.text(0.05 / fw, (y_top - 0.78) / fh, text, fontsize=8.5, color=INK2, va="top", linespacing=1.4)
+
+
+def key_height(fw, text):
+    wrapped = textwrap.fill(text, int(fw * 15.5))
+    return wrapped, 1.0 + 0.2 * (wrapped.count("\n") + 1)
+
+
+def single_figure(shape, true, gen, row, mid, label, out_dir):
+    """The true surface beside one model's surface, coloured by its distance to the true one.
+
+    Returns that model's surface rendered in a square cell, for the overview."""
+    n = min(int(1.6 * n_render(true)), 2_000_000)      # denser: these panels are shown larger
+    tp, tn = sample(true, n, seed=7)
+    gp, gn = sample(gen, n, seed=7)
+    d, _ = distance_to(gp, true)
+    rgb = RAMP(np.clip(d / ERR_CAP, 0, 1))[:, :3]
+    view = view_fit(tp)
+    view = view_fit(tp, long_side=900 if view["tall"] else 560)   # these panels are shown larger
+    imgs = [render(tp, tn, np.tile(to_rgb(TRUE_GREY), (n, 1)), view), render(gp, gn, rgb, view)]
+    pw = 2.4 if view["tall"] else 3.6
+    ph = pw * view["H"] / view["W"]
+    fw = 2 * pw + 0.1
+    text, foot = key_height(fw, EXPLAIN_ONE)
+    top, title_h, note_h = 0.45, 0.3, 0.32
+    fh = top + title_h + ph + note_h + foot
+    fig = plt.figure(figsize=(fw, fh), dpi=110)
+    titles = ["True surface (training target)", label]
+    notes = [f"{len(true.faces):,} faces in the original mesh",
+             f"Chamfer {row['chamfer_l1']:.4f}  ·  F-score {row['fscore_01']:.3f}"]
+    for c, (img, title, note) in enumerate(zip(imgs, titles, notes)):
+        ax = fig.add_axes([(0.05 + c * pw) / fw, (foot + note_h) / fh, pw / fw, ph / fh])
+        ax.imshow(img, interpolation="lanczos")
+        ax.set_axis_off()
+        ax.set_title(title, fontsize=10, color=INK, pad=3)
+        ax.text(0.5, -0.02, note, transform=ax.transAxes, ha="center", va="top", fontsize=8.5, color=INK2)
+    colour_key(fig, fw, fh, foot - 0.08, text)
+    fig.text(0.05 / fw, 1 - 0.12 / fh, f"{SHORT[shape]}: the true surface and {OWNER[mid]}'s surface",
+             fontsize=11.5, color=INK, va="top")
+    fig.savefig(out_dir / f"surfaces_{shape}.png", facecolor="white")
+    plt.close(fig)
+    return render(gp, gn, rgb, view_fit(tp, square=True))
+
+
+def overview_figure(mid, cells, rows, out_dir):
+    """One model's surfaces on every shape, in a 2 x 3 grid of square cells."""
+    pw = ph = 2.9
+    fw = 3 * pw + 0.1
+    text, foot = key_height(fw, EXPLAIN_ONE)
+    top, title_h, note_h = 0.45, 0.3, 0.32
+    fh = top + 2 * (title_h + ph + note_h) + foot
+    fig = plt.figure(figsize=(fw, fh), dpi=110)
+    for i, (shape, img) in enumerate(cells.items()):
+        r, c = divmod(i, 3)
+        y0 = fh - top - r * (title_h + ph + note_h) - title_h - ph
+        ax = fig.add_axes([(0.05 + c * pw) / fw, y0 / fh, pw / fw, ph / fh])
+        ax.imshow(img, interpolation="lanczos")
+        ax.set_axis_off()
+        ax.set_title(SHORT[shape], fontsize=10, color=INK, pad=3)
+        ax.text(0.5, -0.02, f"Chamfer {rows[shape]['chamfer_l1']:.4f}  ·  F-score {rows[shape]['fscore_01']:.3f}",
+                transform=ax.transAxes, ha="center", va="top", fontsize=8.5, color=INK2)
+    colour_key(fig, fw, fh, foot - 0.08, text)
+    name = OWNER[mid][0].upper() + OWNER[mid][1:]
+    fig.text(0.05 / fw, 1 - 0.12 / fh, f"{name}'s generated surface on each of the six development shapes",
+             fontsize=11.5, color=INK, va="top")
+    fig.savefig(out_dir / "overview.png", facecolor="white")
+    plt.close(fig)
+
+
 def metric_chart(table):
     specs = [("chamfer_l1", "Chamfer distance between the surfaces (lower is better)", 1),
              ("fscore_01", "F-score at 0.01: share of both surfaces within 0.01 of the other (higher is better)", 1),
@@ -318,6 +411,11 @@ def dash_points(shape, mid, true, gen):
 def main():
     dash_dir = sys.argv[sys.argv.index("--dashboard") + 1] if "--dashboard" in sys.argv else None
     reuse, figures = "--reuse-metrics" in sys.argv, "--no-figures" not in sys.argv
+    one = None                                      # --model-figures MODEL_ID DIR: pictures for one model's page
+    if "--model-figures" in sys.argv:
+        i = sys.argv.index("--model-figures")
+        one = (sys.argv[i + 1], paths.ROOT / sys.argv[i + 2], {})
+        one[1].mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
     shapes, table, gen_points = paths.DEV_SHAPES, {}, []
@@ -325,7 +423,7 @@ def main():
         table = {(r["shape"], r["model_id"]): {k: v for k, v in r.items() if k not in ("shape", "model_id")}
                  for r in json.load(open(OUT / "metrics.json"))}
     for s in shapes:
-        if reuse and not figures and not dash_dir:
+        if reuse and not figures and not dash_dir and not one:
             break                                   # chart and table only: no meshes needed
         true = true_mesh(s)
         gens = [trimesh.load(RECON / f"{variant}_{s}.ply", process=False) for variant, _, _ in MODELS]
@@ -338,9 +436,14 @@ def main():
             gen_points += [p for (_, mid, _), gen in zip(MODELS, gens) for p in dash_points(s, mid, true, gen)]
         if figures:
             shape_figure(s, true, gens, {mid: table[(s, mid)] for _, mid, _ in MODELS})
+        if one:
+            k = [mid for _, mid, _ in MODELS].index(one[0])
+            one[2][s] = single_figure(s, true, gens[k], table[(s, one[0])], one[0], MODELS[k][2], one[1])
     if not reuse:
         json.dump([{"shape": s, "model_id": mid, **table[(s, mid)]} for s in shapes for _, mid, _ in MODELS],
                   open(OUT / "metrics.json", "w"), indent=1)
+    if one:
+        overview_figure(one[0], one[2], {s: table[(s, one[0])] for s in shapes}, one[1])
     metric_chart(table)
     write_table(table, shapes)
     if dash_dir:

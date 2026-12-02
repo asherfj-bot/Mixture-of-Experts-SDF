@@ -52,6 +52,8 @@ near-surface error worse (`L1_cosine`: +21% / +4%).
 
 ## 4. The recommended model (C6)
 
+C6 now has its own page with results and pictures: [models/c6](../models/c6/README.md).
+
 ```math
 \hat f(x)=\sum_{j\in\mathcal N(x)} a_j(x)\Big[n_j^\top(x-p_j)+r_\psi\big([\,x-p_j;\ p_j;\ n_j;\ c_j\,]\big)\Big]
 ```
