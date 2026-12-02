@@ -5,7 +5,7 @@
 # (scripts/select_heldout.py lists a second, still unused set).
 set -euo pipefail
 export HERE="$(cd "$(dirname "$0")" && pwd)"
-export RUNS="${SDF_RUNS:-$HERE/../results/runs}"
+export RUNS="${SDF_RUNS:-$HERE/../runs}"
 export SDF_DATA="${SDF_DATA_ROOT:-$HERE/../data}/heldout_v1"
 SHAPES="${SHAPES:-38290 70381 496670 96966 1313801 94675}"
 mkdir -p "$RUNS/heldout"

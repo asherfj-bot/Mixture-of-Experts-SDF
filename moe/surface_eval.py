@@ -15,14 +15,14 @@ and the surfaces extracted by reconstruct.py. For each dev shape and model:
                       that average when both samples come from the true surface (from 8 true-vs-true
                       draws): values inside +-mmd2_band are at the sampling-noise level.
 
-Writes $SDF_RUNS/surface/metrics.json, results/surface_metrics.txt and results/figures/*.png.
+Writes $SDF_RUNS/surface/metrics.json, comparison/surface_metrics.txt and comparison/figures/*.png.
 usage: python moe/surface_eval.py [--reuse-metrics] [--no-figures] [--dashboard DIR] [--model-figures MODEL_ID DIR]
   --reuse-metrics   read the metrics from $SDF_RUNS/surface/metrics.json instead of recomputing them
   --no-figures      skip the per-shape surface pictures
   --dashboard DIR   also write the dashboard's data files to DIR
   --model-figures MODEL_ID DIR
                     also draw one model's pictures for its page (true vs that model on each shape, and an
-                    overview of all six) into DIR, relative to the repo; MODEL_ID is mlp, mlp_cos, current or c6
+                    overview of all six) into DIR, relative to the repo; MODEL_ID is mlp, mlp_cos, v5 or c6
 """
 import json
 import os
@@ -46,8 +46,8 @@ paths.use_baseline()
 from sdf_baseline.data import load_dataset  # noqa: E402
 
 MODELS = [("B0_wide", "mlp", "MLP, 74k params"), ("B0_wide_cosine", "mlp_cos", "MLP, 74k params, cosine LR"),
-          ("v5_K512_w103", "current", "Current model"), ("C6_K2048_c8", "c6", "C6 (recommended)")]
-OWNER = {"mlp": "the MLP", "mlp_cos": "the cosine-LR MLP", "current": "the current model", "c6": "C6"}
+          ("v5_K512_w103", "v5", "v5 (previous model)"), ("C6_K2048_c8", "c6", "C6 (current model)")]
+OWNER = {"mlp": "the MLP", "mlp_cos": "the cosine-LR MLP", "v5": "v5", "c6": "C6"}
 SHORT = {"69880": "FIBIAC computer", "51808": "MotorBoat V8", "400237": "Noisemaker",
          "105414": "Advent calendar", "1036318": "Toyota 22RE engine", "96779": "Rocket engine"}
 N_EVAL, N_MMD, SIGMA, TAUS = 20000, 8192, 0.02, (0.01, 0.005)
@@ -56,7 +56,7 @@ N_DASH, ERR_CAP = 4096, 0.005                                       # ERR_CAP ma
 COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600"]                 # categorical slots 1-4
 RAMP = LinearSegmentedColormap.from_list("err", ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])
 INK, INK2, GRID, TRUE_GREY = "#191919", "#666666", "#e7e7e7", "#c9c9c9"
-RECON, OUT, FIG = paths.RUNS / "recon", paths.RUNS / "surface", paths.ROOT / "results" / "figures"
+RECON, OUT, FIG = paths.RUNS / "recon", paths.RUNS / "surface", paths.ROOT / "comparison" / "figures"
 LIGHT = np.array([-0.45, -1.0, 0.65]) / np.linalg.norm([-0.45, -1.0, 0.65])   # (right, depth, up)
 
 
@@ -469,7 +469,7 @@ def write_table(table, shapes):
     for _, mid, label in MODELS:
         lines.append(line("all six shapes", label,
                           {k: np.mean([table[(s, mid)][k] for s in shapes]) for k in table[(shapes[0], mid)]}))
-    open(paths.ROOT / "results" / "surface_metrics.txt", "w").write("\n".join(lines) + "\n")
+    open(paths.ROOT / "comparison" / "surface_metrics.txt", "w").write("\n".join(lines) + "\n")
     print("\n".join(lines[-6:]))
 
 

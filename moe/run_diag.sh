@@ -4,7 +4,7 @@
 # usage: moe/run_diag.sh [--test] VARIANT [VARIANT ...]     Output: $SDF_RUNS/diag
 set -euo pipefail
 export HERE="$(cd "$(dirname "$0")" && pwd)"
-export RUNS="${SDF_RUNS:-$HERE/../results/runs}"
+export RUNS="${SDF_RUNS:-$HERE/../runs}"
 TEST=""; if [ "${1:-}" = "--test" ]; then TEST="--test"; shift; fi
 mkdir -p "$RUNS/diag"
 for v in "$@"; do for s in 69880 51808 400237 105414 1036318 96779; do

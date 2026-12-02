@@ -4,7 +4,7 @@
 # usage: moe/run_final.sh VARIANT [VARIANT ...]     Output: $SDF_RUNS/final
 set -euo pipefail
 export HERE="$(cd "$(dirname "$0")" && pwd)"
-export RUNS="${SDF_RUNS:-$HERE/../results/runs}"
+export RUNS="${SDF_RUNS:-$HERE/../runs}"
 mkdir -p "$RUNS/final"
 for v in "$@"; do for seed in 0 1 2; do for s in 69880 51808 400237 105414 1036318 96779; do
   out="$RUNS/final/${v}_${s}_s${seed}.json"

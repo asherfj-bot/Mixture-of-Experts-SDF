@@ -7,32 +7,32 @@ of that mean when both samples come from the true surface; MMD2 inside it is at 
 shape                         model                        chamfer  F@0.01  F@0.005  normals    HD95  MMD2e4 +-noise
 FIBIAC computer (69880)       MLP, 74k params              0.00218   0.978    0.893    0.966  0.0083   0.052   0.056
 FIBIAC computer (69880)       MLP, 74k params, cosine LR   0.00149   0.980    0.927    0.965  0.0075   0.051   0.056
-FIBIAC computer (69880)       Current model                0.00119   0.989    0.939    0.965  0.0061   0.065   0.056
-FIBIAC computer (69880)       C6 (recommended)             0.00089   0.993    0.960    0.962  0.0046   0.016   0.056
+FIBIAC computer (69880)       v5 (previous model)          0.00119   0.989    0.939    0.965  0.0061   0.065   0.056
+FIBIAC computer (69880)       C6 (current model)           0.00089   0.993    0.960    0.962  0.0046   0.016   0.056
 MotorBoat V8 (51808)          MLP, 74k params              0.00222   0.976    0.898    0.932  0.0081   0.489   0.141
 MotorBoat V8 (51808)          MLP, 74k params, cosine LR   0.00148   0.976    0.944    0.931  0.0064   0.474   0.141
-MotorBoat V8 (51808)          Current model                0.00113   0.992    0.954    0.939  0.0048   0.278   0.141
-MotorBoat V8 (51808)          C6 (recommended)             0.00038   1.000    0.996    0.970  0.0023   0.072   0.141
+MotorBoat V8 (51808)          v5 (previous model)          0.00113   0.992    0.954    0.939  0.0048   0.278   0.141
+MotorBoat V8 (51808)          C6 (current model)           0.00038   1.000    0.996    0.970  0.0023   0.072   0.141
 Noisemaker (400237)           MLP, 74k params              0.00236   0.958    0.867    0.867  0.0109   1.303   0.220
 Noisemaker (400237)           MLP, 74k params, cosine LR   0.00201   0.968    0.864    0.863  0.0100   1.219   0.220
-Noisemaker (400237)           Current model                0.00183   0.980    0.896    0.851  0.0090   1.781   0.220
-Noisemaker (400237)           C6 (recommended)             0.00107   0.998    0.961    0.871  0.0053   0.360   0.220
+Noisemaker (400237)           v5 (previous model)          0.00183   0.980    0.896    0.851  0.0090   1.781   0.220
+Noisemaker (400237)           C6 (current model)           0.00107   0.998    0.961    0.871  0.0053   0.360   0.220
 Advent calendar (105414)      MLP, 74k params              0.00149   0.998    0.972    0.992  0.0040   0.027   0.030
 Advent calendar (105414)      MLP, 74k params, cosine LR   0.00082   0.998    0.990    0.992  0.0023   0.024   0.030
-Advent calendar (105414)      Current model                0.00077   0.999    0.985    0.991  0.0028   0.003   0.030
-Advent calendar (105414)      C6 (recommended)             0.00065   0.999    0.991    0.989  0.0022  -0.003   0.030
+Advent calendar (105414)      v5 (previous model)          0.00077   0.999    0.985    0.991  0.0028   0.003   0.030
+Advent calendar (105414)      C6 (current model)           0.00065   0.999    0.991    0.989  0.0022  -0.003   0.030
 Toyota 22RE engine (1036318)  MLP, 74k params              0.00321   0.937    0.838    0.909  0.0152   0.196   0.064
 Toyota 22RE engine (1036318)  MLP, 74k params, cosine LR   0.00292   0.928    0.844    0.903  0.0159   0.196   0.064
-Toyota 22RE engine (1036318)  Current model                0.00260   0.944    0.844    0.914  0.0135   0.137   0.064
-Toyota 22RE engine (1036318)  C6 (recommended)             0.00225   0.954    0.859    0.905  0.0112   0.099   0.064
+Toyota 22RE engine (1036318)  v5 (previous model)          0.00260   0.944    0.844    0.914  0.0135   0.137   0.064
+Toyota 22RE engine (1036318)  C6 (current model)           0.00225   0.954    0.859    0.905  0.0112   0.099   0.064
 Rocket engine (96779)         MLP, 74k params              0.00299   0.939    0.844    0.919  0.0147   0.152   0.046
 Rocket engine (96779)         MLP, 74k params, cosine LR   0.00226   0.936    0.891    0.921  0.0157   0.111   0.046
-Rocket engine (96779)         Current model                0.00270   0.973    0.840    0.927  0.0095   0.087   0.046
-Rocket engine (96779)         C6 (recommended)             0.00205   0.980    0.886    0.916  0.0085   0.032   0.046
+Rocket engine (96779)         v5 (previous model)          0.00270   0.973    0.840    0.927  0.0095   0.087   0.046
+Rocket engine (96779)         C6 (current model)           0.00205   0.980    0.886    0.916  0.0085   0.032   0.046
 
 AVERAGE OVER THE SIX SHAPES
 shape                         model                        chamfer  F@0.01  F@0.005  normals    HD95  MMD2e4 +-noise
 all six shapes                MLP, 74k params              0.00241   0.964    0.885    0.931  0.0102   0.370   0.093
 all six shapes                MLP, 74k params, cosine LR   0.00183   0.964    0.910    0.929  0.0096   0.346   0.093
-all six shapes                Current model                0.00170   0.979    0.910    0.931  0.0076   0.392   0.093
-all six shapes                C6 (recommended)             0.00122   0.987    0.942    0.936  0.0057   0.096   0.093
+all six shapes                v5 (previous model)          0.00170   0.979    0.910    0.931  0.0076   0.392   0.093
+all six shapes                C6 (current model)           0.00122   0.987    0.942    0.936  0.0057   0.096   0.093

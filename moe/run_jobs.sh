@@ -2,10 +2,10 @@
 # Development runs on the six dev shapes: VALIDATION metrics only, skips runs already done.
 # usage: moe/run_jobs.sh STEPS VARIANT:SEED [VARIANT:SEED ...]
 #   e.g. moe/run_jobs.sh 3000 C6_K2048_c8:0 v5_K512_w103:0
-# Runs $JOBS trainings in parallel (default 2). Output: $SDF_RUNS/dev (default results/runs/dev).
+# Runs $JOBS trainings in parallel (default 2). Output: $SDF_RUNS/dev (default runs/dev).
 set -euo pipefail
 export HERE="$(cd "$(dirname "$0")" && pwd)"
-export RUNS="${SDF_RUNS:-$HERE/../results/runs}"
+export RUNS="${SDF_RUNS:-$HERE/../runs}"
 mkdir -p "$RUNS/dev"
 STEPS=$1; shift
 for vs in "$@"; do v=${vs%%:*}; seed=${vs##*:}

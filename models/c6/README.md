@@ -1,19 +1,19 @@
-# C6: the recommended model
+# C6: the current model
 
 C6 is a local mixture-of-experts signed distance function. 2,048 *experts* sit at points spread over
 the shape's surface, and each query point blends the estimates of its 4 nearest ones. An expert's
 estimate is the tangent plane at its point plus a small learned correction. The blending weights fall
 to exactly zero at the edge of each neighbourhood, so the predicted distance field has no jumps.
 
-With 65k parameters it beats the earlier mixture-of-experts model and same-size plain MLPs, including
-one trained with the same learning-rate schedule. It came out of a one-change-at-a-time study of the
-earlier model ([simplification study](../../docs/simplification_study.md)) and has been checked on
-validation data only so far.
+With 65k parameters it beats the previous model, [v5](../v5/README.md), and same-size plain
+[MLPs](../mlp/README.md), including one trained with the same learning-rate schedule. It came out of a
+one-change-at-a-time study of v5 ([simplification study](../../experiments/simplification_study.md))
+and has been checked on validation data only so far.
 
 | Model | Params | Near-surface error | Overall error | Chamfer distance | F-score at 0.01 |
 |---|---|---|---|---|---|
 | **C6** | **65,186** | **0.00121** | **0.00100** | **0.00122** | **0.987** |
-| Current model (`v5_K512_w103`) | 73,947 | 0.00154 | 0.00138 | 0.00170 | 0.979 |
+| v5 (previous model) | 73,947 | 0.00154 | 0.00138 | 0.00170 | 0.979 |
 | Plain MLP with cosine learning rate | 74,257 | 0.00178 | 0.00166 | 0.00183 | 0.964 |
 | Plain MLP | 74,257 | 0.00226 | 0.00242 | 0.00241 | 0.964 |
 
@@ -102,11 +102,11 @@ Each shape gets its own model, trained with the same protocol as the team's base
 
 ## Results (validation only)
 
-**Three seeds, 3,000 steps** ([c6_three_seeds.txt](../../results/c6_three_seeds.txt)): near-surface
-error 0.00176 vs. 0.00260 for the current model (33% lower), overall 0.00162 vs. 0.00230 (30% lower).
+**Three seeds, 3,000 steps** ([c6_three_seeds.txt](../../comparison/c6_three_seeds.txt)): near-surface
+error 0.00176 vs. 0.00260 for v5 (33% lower), overall 0.00162 vs. 0.00230 (30% lower).
 C6 is better in all 18 shape-seed pairs, with less spread between seeds.
 
-**Generated surfaces, per shape** ([surface_metrics.txt](../../results/surface_metrics.txt)), after
+**Generated surfaces, per shape** ([surface_metrics.txt](../../comparison/surface_metrics.txt)), after
 10,000 steps, seed 0:
 
 | Shape | Chamfer distance | F-score at 0.01 | F-score at 0.005 | 95th-percentile distance |
@@ -121,10 +121,10 @@ C6 is better in all 18 shape-seed pairs, with less spread between seeds.
 
 C6 has the lowest Chamfer distance and the highest F-score of the four models on every shape.
 
-**Diagnostics** ([diagnostics.txt](../../results/diagnostics.txt)):
+**Diagnostics** ([diagnostics.txt](../../comparison/diagnostics.txt)):
 
-- **No jumps.** Where the set of neighbours changes, the median change over a tiny step is 0.000002, the same as at random points. The 2% of crossings that change by more than 0.0001 shrink tenfold when the step does (ratio 0.11), so they are steep but continuous; in the current model the ratio is 1.00.
-- **Training is 23% faster** than the current model: 133 s vs. 173 s per 10,000-step run.
+- **No jumps.** Where the set of neighbours changes, the median change over a tiny step is 0.000002, the same as at random points. The 2% of crossings that change by more than 0.0001 shrink tenfold when the step does (ratio 0.11), so they are steep but continuous; in v5 the ratio is 1.00.
+- **Training is 23% faster** than v5: 133 s vs. 173 s per 10,000-step run.
 
 ### Each shape: the true surface and C6's
 
@@ -138,8 +138,8 @@ C6 has the lowest Chamfer distance and the highest F-score of the four models on
 ## Known weak spots
 
 - **No test-set numbers yet.** Everything above is validation data, which also guided the design.
-- **Gradient quality slipped slightly.** Near the surface, $`\big|\|\nabla \hat f\| - 1\big|`$ averages 0.157 for C6 vs. 0.134 for the current model. A few neighbourhood edges have steep but continuous transitions; squaring the distance factor should smooth them.
-- **Inference is about 8–9× slower than the plain MLP on CPU.** The brute-force search over 2,048 anchors now costs about as much as the experts save; a grid or k-d tree would fix that. GPU speed hasn't been measured.
+- **Gradient quality slipped slightly.** Near the surface, $`\big|\|\nabla \hat f\| - 1\big|`$ averages 0.157 for C6 vs. 0.134 for v5. A few neighbourhood edges have steep but continuous transitions; squaring the distance factor should smooth them.
+- **Inference is about 9× slower than the plain MLP on CPU.** The brute-force search over 2,048 anchors now costs about as much as the experts save; a grid or k-d tree would fix that. GPU speed hasn't been measured.
 
 ## Running it
 

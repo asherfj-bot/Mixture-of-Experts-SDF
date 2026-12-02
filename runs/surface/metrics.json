@@ -23,7 +23,7 @@
  },
  {
   "shape": "69880",
-  "model_id": "current",
+  "model_id": "v5",
   "chamfer_l1": 0.001186486989007894,
   "normal_consistency": 0.9652841442159537,
   "hd95": 0.006132606079045713,
@@ -67,7 +67,7 @@
  },
  {
   "shape": "51808",
-  "model_id": "current",
+  "model_id": "v5",
   "chamfer_l1": 0.001126115153476691,
   "normal_consistency": 0.9388046749823685,
   "hd95": 0.00481955436870495,
@@ -111,7 +111,7 @@
  },
  {
   "shape": "400237",
-  "model_id": "current",
+  "model_id": "v5",
   "chamfer_l1": 0.0018321717069327862,
   "normal_consistency": 0.8505690176056777,
   "hd95": 0.008983300114161095,
@@ -155,7 +155,7 @@
  },
  {
   "shape": "105414",
-  "model_id": "current",
+  "model_id": "v5",
   "chamfer_l1": 0.000774735841655345,
   "normal_consistency": 0.9910922802426476,
   "hd95": 0.0027887926512463134,
@@ -199,7 +199,7 @@
  },
  {
   "shape": "1036318",
-  "model_id": "current",
+  "model_id": "v5",
   "chamfer_l1": 0.002602355207751903,
   "normal_consistency": 0.9143206869220841,
   "hd95": 0.013490549276339815,
@@ -243,7 +243,7 @@
  },
  {
   "shape": "96779",
-  "model_id": "current",
+  "model_id": "v5",
   "chamfer_l1": 0.002701001751241114,
   "normal_consistency": 0.9272611169473096,
   "hd95": 0.009541210559684103,
