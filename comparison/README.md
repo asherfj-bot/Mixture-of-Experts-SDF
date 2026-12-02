@@ -1,20 +1,23 @@
-# Results
+# Comparing the models
+
+The four models compared here are C6 (the current model, [page](../models/c6/README.md)), v5 (the
+previous model, [page](../models/v5/README.md)) and two same-size plain MLPs ([page](../models/mlp/README.md)).
 
 Errors are mean absolute signed-distance errors in normalised units (each shape scaled so its longest
 side is 1.6). "Near-surface" means test or validation points with |true SDF| ≤ 0.05.
 
 ## Summary tables
 
-Each table is produced by a script in `moe/` reading the run files below.
+Each table is produced by a script in `moe/` reading the run files in [runs/](../runs). The tables
+from the study, `dev_all_variants_3000steps.txt` and `study_validation_3000steps.txt`, are in
+[experiments/](../experiments/README.md).
 
 | File | Contents | Command |
 |---|---|---|
-| `final_test_dev_shapes.txt` | Current model vs. MLPs and the team's B1: test, 10k steps, 3 seeds, 6 dev shapes | `python moe/summarize_final.py` |
+| `final_test_dev_shapes.txt` | v5 vs. MLPs and the team's B1: test, 10k steps, 3 seeds, 6 dev shapes | `python moe/summarize_final.py` |
 | `final_test_heldout_shapes.txt` | Same on 6 unseen shapes | `python moe/summarize_heldout.py` |
-| `dev_all_variants_3000steps.txt` | Every development variant vs. the plain MLP (validation, 3k steps) | `python moe/summarize.py 3000` |
-| `study_validation_3000steps.txt` | Simplification study vs. the current model, with the seed noise band | `python moe/summarize_round.py` |
-| `c6_three_seeds.txt` | C6 vs. the current model over 3 seeds | `python moe/compare_seeds.py` |
-| `confirm_10k_validation.txt` | 10k-step validation: MLPs, current model, C6 | `python moe/compare_10k.py B0_wide_cosine C6_K2048_c8` |
+| `c6_three_seeds.txt` | C6 vs. v5 over 3 seeds | `python moe/compare_seeds.py` |
+| `confirm_10k_validation.txt` | 10k-step validation: MLPs, v5, C6 | `python moe/compare_10k.py B0_wide_cosine C6_K2048_c8` |
 | `diagnostics.txt` | Routing, jumps, gradient norms, speed | `python moe/diag.py v5_K512_w103 B0_wide B0_wide_cosine C6_K2048_c8` |
 | `surface_metrics.txt` | Each model's generated surface vs. the true mesh: Chamfer, F-score, normals, HD95, MMD² | `moe/run_surfaces.sh` |
 
@@ -43,7 +46,7 @@ is 0, with marching cubes on a 192³ grid over $`[-1,1]^3`$ (spacing 0.0105). It
 
 C6's surface is the closest on every shape by both Chamfer distance and F-score (on the Advent
 calendar all four F-scores are within 0.001), and its MMD² is inside the noise band on 4 of the 6
-shapes; the other models manage 1 or 2. The current model has the highest MMD² on the Noisemaker even though its Chamfer
+shapes; the other models manage 1 or 2. v5 has the highest MMD² on the Noisemaker even though its Chamfer
 distance there beats both MLPs.
 
 In the pictures below, grey is the true surface and each model's surface is coloured by its distance
@@ -58,16 +61,16 @@ to the true one; the colour scale stops at 0.005.
 
 ## Run files
 
-One JSON per training run:
+One JSON per training run, in the top-level [runs/](../runs) folder:
 
 | Folder | Naming | What |
 |---|---|---|
-| `runs/dev/` | `VARIANT_SHAPE_sSEED_nSTEPS.json` | Development runs: validation metrics only |
-| `runs/final/` | `VARIANT_SHAPE_sSEED.json` | 10k steps, test metrics, dev shapes |
-| `runs/heldout/` | `VARIANT_SHAPE_sSEED.json` | 10k steps, test metrics, unseen shapes |
-| `runs/diag/` | `VARIANT_SHAPE.json`, `diag_VARIANT.json` | 10k steps, seed 0, weights saved locally; per-shape diagnostics |
-| `runs/recon/` | `VARIANT_SHAPE.json` | Facts about each extracted surface (grid, faces, time); the `.ply` meshes stay local |
-| `runs/surface/` | `metrics.json` | Surface metrics for every shape and model; `surface_eval.py --reuse-metrics --no-figures` redraws the chart from it |
+| `dev/` | `VARIANT_SHAPE_sSEED_nSTEPS.json` | Development runs: validation metrics only |
+| `final/` | `VARIANT_SHAPE_sSEED.json` | 10k steps, test metrics, dev shapes |
+| `heldout/` | `VARIANT_SHAPE_sSEED.json` | 10k steps, test metrics, unseen shapes |
+| `diag/` | `VARIANT_SHAPE.json`, `diag_VARIANT.json` | 10k steps, seed 0, weights saved locally; per-shape diagnostics |
+| `recon/` | `VARIANT_SHAPE.json` | Facts about each extracted surface (grid, faces, time); the `.ply` meshes stay local |
+| `surface/` | `metrics.json` | Surface metrics for every shape and model; `surface_eval.py --reuse-metrics --no-figures` redraws the chart from it |
 
 Each run file records the variant, shape, seed, steps, best step, parameter count, training seconds,
 validation metrics (`mae`, `near_mae`, `far_mae`, `sign_acc`), test metrics when computed, and the

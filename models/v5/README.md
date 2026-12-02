@@ -1,8 +1,9 @@
-# The current model: local mixture-of-experts SDF
+# v5: the previous model
 
-This is the recipe evaluated on test data so far (variant `v5_K512_w103` in `moe/train_dev.py`).
-A simpler and more accurate version, validated but not yet tested, is the recommended model C6:
-see [its page](../models/c6/README.md) and the [study](simplification_study.md) that led to it.
+v5 (variant `v5_K512_w103` in `moe/train_dev.py`) was the model before C6, and it is the only one
+evaluated on test data so far. It has been replaced by the current model, [C6](../c6/README.md),
+which is simpler and more accurate on validation data. The [study](../../experiments/simplification_study.md)
+shows how C6 came out of v5.
 
 In one sentence: each query point blends the distance estimates of its 8 nearest *experts*, which sit on the surface.
 
@@ -103,7 +104,7 @@ Six changes: (1) attention restricted to the 8 nearest anchors; (2) a strong lea
 ## 10. Results
 
 Test points, 10,000 steps, 3 seeds, averaged over shapes. Near-surface means $`|f_S(x)| \le 0.05`$.
-Source: `results/final_test_dev_shapes.txt` and `results/final_test_heldout_shapes.txt`.
+Source: [final_test_dev_shapes.txt](../../comparison/final_test_dev_shapes.txt) and [final_test_heldout_shapes.txt](../../comparison/final_test_heldout_shapes.txt).
 
 | Model | Params | Dev shapes: MAE / near-surface | Unseen shapes: MAE / near-surface |
 |---|---|---|---|
@@ -114,7 +115,7 @@ Source: `results/final_test_dev_shapes.txt` and `results/final_test_heldout_shap
 
 The unseen shapes are six Thingi10K meshes chosen by `scripts/select_heldout.py` and never used during development. This model wins on all 12 shapes.
 
-> **Caveat: these baselines use a constant learning rate.** With a cosine learning-rate decay, the same-size MLP improves a lot, and this model's lead over it shrinks to 13–17% (validation, 10,000 steps, seed 0; `results/confirm_10k_validation.txt`). Every model in a comparison should get the same schedule. See [simplification_study.md](simplification_study.md).
+> **Caveat: these baselines use a constant learning rate.** With a cosine learning-rate decay, the same-size MLP improves a lot, and this model's lead over it shrinks to 13–17% (validation, 10,000 steps, seed 0; [confirm_10k_validation.txt](../../comparison/confirm_10k_validation.txt)). Every model in a comparison should get the same schedule. See the [simplification study](../../experiments/simplification_study.md).
 
 ## 11. Why it works
 
@@ -124,7 +125,7 @@ The unseen shapes are six Thingi10K meshes chosen by `scripts/select_heldout.py`
 
 ## Known weak spots
 
-Measured in [simplification_study.md](simplification_study.md):
+Measured in the [simplification study](../../experiments/simplification_study.md), which led to C6:
 
 - The output jumps where the set of 8 nearest anchors changes, because the 8th neighbour still carries about 6.6% of the weight.
 - Most weights are decided by the learned routing ($`q_\phi(x)^\top k_j`$), not by distance.

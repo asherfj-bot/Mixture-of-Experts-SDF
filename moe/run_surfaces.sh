@@ -4,10 +4,10 @@
 # `moe/run_diag.sh B0_wide B0_wide_cosine v5_K512_w103 C6_K2048_c8` and the meshes from fetch_meshes.sh.
 # The compared models are MODELS in surface_eval.py.
 # usage: moe/run_surfaces.sh [--dashboard DIR]
-# Output: $SDF_RUNS/recon, $SDF_RUNS/surface, results/figures, results/surface_metrics.txt
+# Output: $SDF_RUNS/recon, $SDF_RUNS/surface, comparison/figures, comparison/surface_metrics.txt
 set -euo pipefail
 export HERE="$(cd "$(dirname "$0")" && pwd)"
-export RUNS="${SDF_RUNS:-$HERE/../results/runs}"
+export RUNS="${SDF_RUNS:-$HERE/../runs}"
 mkdir -p "$RUNS/recon"
 for v in B0_wide B0_wide_cosine v5_K512_w103 C6_K2048_c8; do for s in 69880 51808 400237 105414 1036318 96779; do
   [ -f "$RUNS/recon/${v}_${s}.json" ] || echo "$s $v"

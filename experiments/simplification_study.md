@@ -1,17 +1,19 @@
-# Simplifying and improving the model
+# Simplifying and improving the model: from v5 to C6
 
-**Result:** a simpler model, `C6_K2048_c8`, is also more accurate than the current recipe
-(`v5_K512_w103`, described in [model.md](model.md)). It has 12% fewer parameters (65,186), one
+This study turned the previous model, v5, into the current one, C6, testing one change at a time.
+
+**Result:** a simpler model, `C6_K2048_c8`, is also more accurate than v5
+(`v5_K512_w103`, described on [its page](../models/v5/README.md)). It has 12% fewer parameters (65,186), one
 learned vector per expert instead of two, a fixed $`\beta`$, 4 active experts per query instead of 8,
 and an output that never jumps. Its validation error is 21–33% lower. It does use 4× more anchors (2,048).
 
 **Everything here is validation data.** No test metrics were computed for any model in this study
 (checked: none of the 270 development runs or the 12 new 10,000-step runs contains test metrics).
 
-## 1. What the current model is actually doing
+## 1. What v5 is actually doing
 
-The current recipe was retrained with checkpoints (seed 0, 10,000 steps); it reproduces the stored
-test results exactly. Script: `moe/diag.py`; numbers: `results/diagnostics.txt`.
+v5 was retrained with checkpoints (seed 0, 10,000 steps); it reproduces the stored
+test results exactly. Script: `moe/diag.py`; numbers: [diagnostics.txt](../comparison/diagnostics.txt).
 
 - **$`\beta`$ barely moves.** It ends at 80.6–84 after starting at 80, so learning it is pointless.
 - **The learned routing does most of the work.** In the score $`\ell_j`$, the query–key part varies about 6× more across the 8 neighbours than the distance part. The highest-weighted expert is not the nearest one for 70% of points. Removing the routing after training makes the error 20× worse.
@@ -21,9 +23,9 @@ test results exactly. Script: `moe/diag.py`; numbers: `results/diagnostics.txt`.
 
 ## 2. Simplifications: what can go and what must stay
 
-Validation, 3,000 steps, one change at a time from the current recipe. Numbers are changes in error,
+Validation, 3,000 steps, one change at a time from v5. Numbers are changes in error,
 so negative is better. The reference's three seeds differ by about 5%, so smaller changes are noise.
-Source: `results/study_validation_3000steps.txt`.
+Source: [study_validation_3000steps.txt](study_validation_3000steps.txt).
 
 | Change | Variant | Near-surface | Overall | Verdict |
 |---|---|---|---|---|
@@ -35,8 +37,8 @@ Source: `results/study_validation_3000steps.txt`.
 | Same, with the freed parameters in a wider network | `I2_noqk_w143` | +11% | +9% | ❌ width doesn't replace routing |
 | Drop the tangent-plane term | `S2_notangent` | +35% | +41% | ❌ keep it: the handout's core idea pays off |
 
-Two related checks: the continuity fix (below) applied to the current model costs nothing
-(`I3_qk_shifted`: −4% / −2%), and a cosine learning-rate schedule *alone* made the current model's
+Two related checks: the continuity fix (below) applied to v5 costs nothing
+(`I3_qk_shifted`: −4% / −2%), and a cosine learning-rate schedule *alone* made v5's
 near-surface error worse (`L1_cosine`: +21% / +4%).
 
 ## 3. Improvements, applied one after another
@@ -50,9 +52,9 @@ near-surface error worse (`L1_cosine`: +21% / +4%).
 | + 1,024 anchors | `C5_tied_shift_cos_K1024` | 66,266 | −25% | −25% |
 | **2,048 anchors, 8-number codes** | **`C6_K2048_c8`** | **65,186** | **−29%** | **−28%** |
 
-## 4. The recommended model (C6)
+## 4. The new model (C6, now the current model)
 
-C6 now has its own page with results and pictures: [models/c6](../models/c6/README.md).
+C6 has its own page with results and pictures: [models/c6](../models/c6/README.md).
 
 ```math
 \hat f(x)=\sum_{j\in\mathcal N(x)} a_j(x)\Big[n_j^\top(x-p_j)+r_\psi\big([\,x-p_j;\ p_j;\ n_j;\ c_j\,]\big)\Big]
@@ -64,7 +66,7 @@ w_j(x)=\exp\!\Big(\frac{q_\phi(x)^\top W c_j}{\tau}\Big)\Big(e^{-\beta d_j(x)^2}
 a_j(x)=\frac{w_j(x)}{\sum_{l\in\mathcal N(x)}w_l(x)}
 ```
 
-Changes from [model.md](model.md):
+Changes from [v5](../models/v5/README.md):
 
 - $`K = 2048`$ FPS anchors.
 - $`\mathcal N(x)`$: the **4** nearest anchors (was 8).
@@ -93,29 +95,29 @@ just reaches zero at the edge of the neighbourhood.
 
 ## 5. How C6 holds up (validation only)
 
-**3 seeds, 3,000 steps** (`results/c6_three_seeds.txt`): near-surface error 0.00176 vs. 0.00260 for
-the current model (−33%), overall 0.00162 vs. 0.00230 (−30%). Better in all 18 shape-seed pairs, and
+**3 seeds, 3,000 steps** ([c6_three_seeds.txt](../comparison/c6_three_seeds.txt)): near-surface error 0.00176 vs. 0.00260 for
+v5 (−33%), overall 0.00162 vs. 0.00230 (−30%). Better in all 18 shape-seed pairs, and
 less seed-to-seed spread.
 
-**10,000 steps, seed 0** (`results/confirm_10k_validation.txt`):
+**10,000 steps, seed 0** ([confirm_10k_validation.txt](../comparison/confirm_10k_validation.txt)):
 
 | Model | Params | Near-surface | Overall |
 |---|---|---|---|
 | Same-size MLP, constant learning rate | 74k | 0.00226 | 0.00242 |
 | Same-size MLP, cosine learning rate | 74k | 0.00178 | 0.00166 |
-| Current model | 74k | 0.00154 | 0.00138 |
+| v5 | 74k | 0.00154 | 0.00138 |
 | **C6** | **65k** | **0.00121** | **0.00100** |
 
-**Diagnostics** (`results/diagnostics.txt`):
+**Diagnostics** ([diagnostics.txt](../comparison/diagnostics.txt)):
 
-- **No jumps.** Where neighbours change, the median change over a tiny step is 0.000002, the same as at random points. The 2% of crossings that change by more than 0.0001 shrink tenfold when the step does (ratio 0.11), so they are steep but continuous slopes; in the current model the ratio is 1.00.
-- **Training is 23% faster** than the current model (133 s vs. 173 s per 10,000-step run).
+- **No jumps.** Where neighbours change, the median change over a tiny step is 0.000002, the same as at random points. The 2% of crossings that change by more than 0.0001 shrink tenfold when the step does (ratio 0.11), so they are steep but continuous slopes; in v5 the ratio is 1.00.
+- **Training is 23% faster** than v5 (133 s vs. 173 s per 10,000-step run).
 
 ## 6. Caveats
 
-- **The baseline needs the same schedule.** With a cosine schedule the plain MLP improves a lot: the *current* model's lead shrinks from 32–43% to 13–17%, while C6 still leads by 32–40%. The earlier "roughly halves the error" claim was against the constant-learning-rate MLP.
-- **Gradient quality slipped slightly.** Near-surface $`\big|\|\nabla \hat f\| - 1\big|`$ is 0.157 for C6 vs. 0.134 for the current model (MLPs: 0.149 constant, 0.136 cosine). A few neighbourhood edges have steep but continuous transitions; squaring the distance factor should smooth them.
-- **Inference is still about 8–9× slower than the MLP on CPU.** Brute-force search over 2,048 anchors now costs about as much as the experts save; a grid or k-d tree for the neighbour search is the fix. GPU timing hasn't been measured.
+- **The baseline needs the same schedule.** With a cosine schedule the plain MLP improves a lot: v5's lead shrinks from 32–43% to 13–17%, while C6 still leads by 32–40%. The earlier "roughly halves the error" claim was against the constant-learning-rate MLP.
+- **Gradient quality slipped slightly.** Near-surface $`\big|\|\nabla \hat f\| - 1\big|`$ is 0.157 for C6 vs. 0.134 for v5 (MLPs: 0.149 constant, 0.136 cosine). A few neighbourhood edges have steep but continuous transitions; squaring the distance factor should smooth them.
+- **Inference is still about 9× slower than the MLP on CPU.** Brute-force search over 2,048 anchors now costs about as much as the experts save; a grid or k-d tree for the neighbour search is the fix. GPU timing hasn't been measured.
 
 ## 7. Next steps
 

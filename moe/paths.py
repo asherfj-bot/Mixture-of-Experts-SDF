@@ -3,7 +3,7 @@
 SDF_BASELINE   folder that contains the team's `sdf_baseline` package
                (default: ../sdf-mixture-of-experts/baseline, i.e. the team repo cloned next to this one)
 SDF_DATA_ROOT  folder with the prepared datasets            (default: <this repo>/data)
-SDF_RUNS       folder for run outputs (one JSON per run)    (default: <this repo>/results/runs)
+SDF_RUNS       folder for run outputs (one JSON per run)    (default: <this repo>/runs)
 SDF_DATA       dataset folder used by train_dev.py          (default: <SDF_DATA_ROOT>/thingi10k_dev_v1)
 """
 import os
@@ -16,7 +16,7 @@ DATA_ROOT = Path(os.environ.get("SDF_DATA_ROOT", ROOT / "data"))
 DEV_DATA = DATA_ROOT / "thingi10k_dev_v1"
 HELDOUT_DATA = DATA_ROOT / "heldout_v1"
 RAW_MESHES = DATA_ROOT / "raw_meshes"
-RUNS = Path(os.environ.get("SDF_RUNS", ROOT / "results" / "runs"))
+RUNS = Path(os.environ.get("SDF_RUNS", ROOT / "runs"))
 TEAM_RESULTS = BASELINE / "results"
 
 DEV_SHAPES = ["69880", "51808", "400237", "105414", "1036318", "96779"]
