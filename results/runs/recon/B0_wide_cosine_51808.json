@@ -1,0 +1,12 @@
+{
+ "shape": "51808",
+ "variant": "B0_wide_cosine",
+ "resolution": 192,
+ "spacing": 0.010471204188481676,
+ "vertices": 12978,
+ "faces": 25956,
+ "eval_seconds": 11.0,
+ "field_min": -0.09295816719532013,
+ "field_max": 1.4176527261734009,
+ "touches_boundary": false
+}

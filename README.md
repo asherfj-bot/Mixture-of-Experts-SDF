@@ -28,6 +28,23 @@ Mean absolute SDF error (normalised units), averaged over shapes. Near-surface: 
 C6 has not been run on test data yet. The plain MLP improves a lot with a cosine learning rate, so
 comparisons should give every model the same schedule (details in the study).
 
+### Generated surfaces
+
+Each model's surface (where its predicted distance is 0, extracted with marching cubes at 192³)
+compared with the true mesh, averaged over the six dev shapes (seed 0, 10k steps):
+
+| Model | Chamfer distance ↓ | F-score at 0.01 ↑ | MMD² ×10⁻⁴ ↓ |
+|---|---|---|---|
+| Plain MLP | 0.00241 | 0.964 | 0.370 |
+| Plain MLP with cosine learning rate | 0.00183 | 0.964 | 0.346 |
+| Current model | 0.00170 | 0.979 | 0.392 |
+| **Recommended model (C6)** | **0.00122** | **0.987** | **0.096** |
+
+![The MotorBoat V8 part: the true surface, then each model's surface coloured by its distance to the true one](results/figures/surfaces_51808.png)
+
+Charts for every shape, pictures of all six shapes and the metric definitions are in
+[results/README.md](results/README.md#generated-surfaces).
+
 ## Setup
 
 ```bash
@@ -36,6 +53,7 @@ git clone https://github.com/njr2149-dev/sdf-mixture-of-experts.git   # team rep
 cd Mixture-of-Experts-SDF
 python -m venv .venv && source .venv/bin/activate
 pip install torch numpy scipy trimesh==5.2.0 rtree==1.4.1
+pip install scikit-image==0.26.0 point-cloud-utils==0.34.0 matplotlib   # only for the surface pictures
 ```
 
 The code imports the team's `sdf_baseline` package from `../sdf-mixture-of-experts/baseline`. If the
@@ -62,6 +80,7 @@ python moe/train_dev.py 69880 C6_K2048_c8 0 3000 out.json   # one shape, validat
 moe/run_jobs.sh 3000 C6_K2048_c8:0                           # all six dev shapes (validation)
 python moe/summarize_round.py                                # compare with the current model
 moe/run_final.sh C6_K2048_c8                                 # final protocol: 10k steps, 3 seeds, TEST metrics
+moe/run_surfaces.sh                                          # surface pictures and metrics (after run_diag.sh)
 ```
 
 Every model is a named variant in `VARIANTS` in [moe/train_dev.py](moe/train_dev.py):
@@ -86,9 +105,11 @@ Development runs only ever compute validation metrics. Test metrics come from `r
 | `moe/anchors.py` | Anchor selection: random, FPS, spectral clustering, k-DPP |
 | `moe/train_dev.py` | Training and evaluation (the team's protocol) and all variants |
 | `moe/diag.py` | Diagnostics: routing, jumps, gradient norms, speed |
+| `moe/reconstruct.py`, `moe/surface_eval.py` | Surface extraction (marching cubes); surface metrics and pictures |
 | `moe/summarize*.py`, `moe/compare_*.py` | Summary tables |
 | `moe/run_*.sh` | Batch runners |
 | `scripts/` | Mesh download, dataset preparation, held-out selection |
 | `scripts/exploration/` | Early no-training checks (curvature experts, anchor methods) |
 | `results/` | Summary tables and one JSON per training run |
+| `results/figures/` | Surface pictures and the surface-metrics chart |
 | `docs/` | Write-ups |

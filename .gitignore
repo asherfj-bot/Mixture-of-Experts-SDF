@@ -2,6 +2,7 @@
 data/
 *.npz
 *.stl
+*.ply
 *.pt
 
 # Python and run logs

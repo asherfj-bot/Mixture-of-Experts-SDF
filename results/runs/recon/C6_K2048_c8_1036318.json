@@ -1,0 +1,12 @@
+{
+ "shape": "1036318",
+ "variant": "C6_K2048_c8",
+ "resolution": 192,
+ "spacing": 0.010471204188481676,
+ "vertices": 107834,
+ "faces": 215452,
+ "eval_seconds": 126.1,
+ "field_min": -0.1416216641664505,
+ "field_max": 0.9921010136604309,
+ "touches_boundary": false
+}

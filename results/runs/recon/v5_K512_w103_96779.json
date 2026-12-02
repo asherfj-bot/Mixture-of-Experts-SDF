@@ -1,0 +1,12 @@
+{
+ "shape": "96779",
+ "variant": "v5_K512_w103",
+ "resolution": 192,
+ "spacing": 0.010471204188481676,
+ "vertices": 135650,
+ "faces": 271380,
+ "eval_seconds": 121.9,
+ "field_min": -0.02798050083220005,
+ "field_max": 1.1527633666992188,
+ "touches_boundary": false
+}
