@@ -1,8 +1,8 @@
 # The current model: local mixture-of-experts SDF
 
 This is the recipe evaluated on test data so far (variant `v5_K512_w103` in `moe/train_dev.py`).
-A simpler and more accurate version, validated but not yet tested, is described in
-[simplification_study.md](simplification_study.md).
+A simpler and more accurate version, validated but not yet tested, is the recommended model C6:
+see [its page](../models/c6/README.md) and the [study](simplification_study.md) that led to it.
 
 In one sentence: each query point blends the distance estimates of its 8 nearest *experts*, which sit on the surface.
 
