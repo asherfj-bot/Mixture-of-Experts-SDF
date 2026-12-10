@@ -10,3 +10,7 @@ __pycache__/
 *.pyc
 .venv/
 results/runs/**/log.txt
+
+# Local anchor and router experiment outputs
+mia_runs/
+mia_outputs/
