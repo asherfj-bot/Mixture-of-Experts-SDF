@@ -32,10 +32,8 @@ def weights(field, points, ids):
     centers = model.gate.centers[rows]
     offsets = x[:, None] - centers
     if field.k == K:
-        gate = model.gate
-        score = content_scores(gate, x, rows)
-        return (score - offsets.square().sum(-1).clamp_min(1e-12).log()).softmax(dim=1)
-    content = content_scores(model.gate, x, rows[:, :K])
+        return model.gate(x, rows.reshape(-1), offsets)
+    content = content_scores(model.gate, x, rows[:, :K], model.qk_temperature)
     return model.routing_weights(x, centers, offsets, content)
 
 
@@ -166,7 +164,8 @@ def agreement(original, stable, points):
 @torch.inference_mode()
 def timing(fields, points):
     """Warm and time all variants on the same full validation split in alternating order."""
-    ids = {k: fields["shifted"].index.query(points, k) for k in (K, K+1)}
+    index = next(iter(fields.values())).index
+    ids = {k: index.query(points, k) for k in {field.k for field in fields.values()}}
     modes = {
         "forward_only": lambda field: branch_values(field, points, ids[field.k]),
         "including_retrieval": lambda field: field.predict(points),
