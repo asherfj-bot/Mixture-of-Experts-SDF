@@ -8,12 +8,14 @@ from .common import SEED, use_reference
 
 use_reference()
 from baseline.sdf_baseline.run import seed_everything
-from experiments.sparse_learned_router.fit import BATCH, Fit
+from experiments.sparse_learned_router.fit import BATCH, BLOCK, VALIDATE_EVERY, Fit, Selection, snapshot
 from experiments.sparse_learned_router.geometry import NeighborIndex
 from experiments.sparse_learned_router.run import field_metrics, predict
 
 ACTIVE_EXPERTS = 4
 LEARNING_RATE = 0.001
+FINAL_UPDATE = "final_update"
+BEST_VALIDATION = "best_validation"
 
 
 class PilotFit(Fit):
@@ -35,14 +37,64 @@ class PilotFit(Fit):
             for key in ("train_x", "train_sdf", "val_x", "val_sdf")
         }
 
-    def results(self, arrays, steps, setup_seconds):
-        start = perf_counter()
-        self.train_block(steps)
-        train_seconds = perf_counter() - start
-        prediction = predict(self.net, self.tree, arrays["test_x"], self.device, ids=self.ids["test"])
+    def train_block(self, steps=BLOCK):
+        """Record the reference minibatch L1 objective before each Adam update."""
+        self.net.train()
+        x, y = self.data["train_x"], self.data["train_sdf"]
+        batches = torch.randint(len(x), (steps, BATCH), generator=self.generator).to(self.device)
+        losses = []
+        for rows in batches.unbind():
+            loss = (self.net(x[rows], self.ids["train"][rows]).reshape(-1) - y[rows]).abs().mean()
+            self.optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            self.optimizer.step()
+            losses.append(float(loss.detach()))
+        return losses
+
+    def results(self, arrays, steps, setup_seconds, *, selection=FINAL_UPDATE, save_checkpoint=None):
+        if selection not in (FINAL_UPDATE, BEST_VALIDATION):
+            raise ValueError(f"Unknown checkpoint selection {selection!r}")
+        best = Selection([steps])
+        trajectory = {"training_mae": [], "validation": []}
+        training_seconds = 0.0
+        for start_step in range(0, steps, VALIDATE_EVERY):
+            step = min(start_step + VALIDATE_EVERY, steps)
+            start = perf_counter()
+            trajectory["training_mae"].extend(self.train_block(step - start_step))
+            training_seconds += perf_counter() - start
+            validation_mae = self.validate()
+            record = dict(step=step, validation_mae=validation_mae)
+            trajectory["validation"].append(record)
+            if selection == BEST_VALIDATION:
+                best.consider(step, training_seconds, validation_mae, lambda: snapshot(self.net), step)
+            if step != steps:
+                print(f"Update {step:,}/{steps:,} | validation MAE {validation_mae:.8f}", flush=True)
+
+        final = self.evaluate(arrays, record)
+        final_path = save_checkpoint("final", record, self.net.state_dict()) if save_checkpoint else None
+        selected = final
+        selected_path = final_path
+        if selection == BEST_VALIDATION:
+            winner, state = best.by_limit[steps]
+            if winner["step"] != steps:
+                self.net.load_state_dict(state)
+                selected = self.evaluate(arrays, winner)
+                if save_checkpoint:
+                    selected_path = save_checkpoint("best", winner, state)
         return dict(
             setup_seconds=setup_seconds,
-            training_seconds=train_seconds,
-            validation_mae=self.validate(),
+            training_seconds=training_seconds,
+            **selected,
+            checkpoint=selected_path,
+            final_update=dict(**final, checkpoint=final_path),
+            validation_interval=VALIDATE_EVERY,
+            loss_trajectory=trajectory,
+        )
+
+    def evaluate(self, arrays, record):
+        prediction = predict(self.net, self.tree, arrays["test_x"], self.device, ids=self.ids["test"])
+        return dict(
+            selected_step=record["step"],
+            validation_mae=record["validation_mae"],
             test_metrics=field_metrics(arrays["test_sdf"], prediction),
         )

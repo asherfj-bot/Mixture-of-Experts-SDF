@@ -1,8 +1,8 @@
 # Experiments
 
-How the models were developed: every variant tried on the way from the first local mixture of experts
-to v5, and from v5 to C6. All of it is validation data; only the finished models in
-[models/](../models) have test results.
+The development studies below track the variants from the first local mixture of experts to v5
+and C6 using validation data. The [model write-ups](../models) report the finished models’ test
+results. The separate integration study includes its own held-out comparisons.
 
 | File | What it is |
 |---|---|
@@ -10,6 +10,7 @@ to v5, and from v5 to C6. All of it is validation data; only the finished models
 | [study_validation_3000steps.txt](study_validation_3000steps.txt) | The study's numbers: each change's effect on v5's error, with the seed noise band |
 | [dev_all_variants_3000steps.txt](dev_all_variants_3000steps.txt) | Every variant ever trained, against the team's plain MLP |
 | [exploration/](exploration) | Checks done before any training: curvature-based experts, anchor selection methods |
+| [C6–sparse integration](c6_sparse_integration/README.md) | Indexed sparse hybrid, controlled training comparisons, continuity, surface reconstruction, stability and QK analysis |
 
 The run files behind both tables are in [runs/dev/](../runs/dev). Each table is rebuilt from them by
 `python moe/summarize_round.py` and `python moe/summarize.py 3000`.
