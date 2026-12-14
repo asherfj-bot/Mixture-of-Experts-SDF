@@ -1,0 +1,2021 @@
+{
+  "69880": {
+    "protocol": {
+      "bounds": [
+        -1,
+        1
+      ],
+      "zero_level": 0.0,
+      "resolutions": [
+        64,
+        128
+      ],
+      "chunk_size": 2048,
+      "samples": 4096,
+      "fscore_threshold": 0.01,
+      "point_sample_seed": 8675309,
+      "point_reference_seed": 8675310,
+      "triangle_sample_seed": 0,
+      "triangle_reference_seed": 1,
+      "normal_seeds": [
+        420,
+        421
+      ],
+      "camera_direction": [
+        0.55,
+        -1.0,
+        0.65
+      ]
+    },
+    "rows": [
+      {
+        "mesh": "69880",
+        "arm": "S",
+        "config": {
+          "stable_shifted": false,
+          "qk_temperature": null,
+          "content_temperature": 1.0,
+          "content_attention": "original",
+          "mesh": "69880",
+          "dataset": "data/thingi10k_dev_v1/69880.npz",
+          "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+          "raw_mesh": "data/raw_meshes/69880.stl",
+          "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+          "bank": "sparse128k",
+          "routing": "sparse",
+          "beta": null,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 4,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              0.0,
+              0.0,
+              33.02
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                -28.575,
+                -38.1,
+                0.0
+              ],
+              [
+                28.575,
+                38.1,
+                66.04
+              ]
+            ],
+            "scale": 0.02099737532808399
+          },
+          "selected_step": 15750,
+          "validation_mae": 0.0005240442114882171
+        },
+        "checkpoint": "mia_runs/combo_69880_sparse128k_sparse_steps20000_best_validation/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 64,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.031746031746031744,
+          "n_field_queries": 262144,
+          "n_vertices": 8518,
+          "n_faces": 16996,
+          "field_min": -0.05922488123178482,
+          "field_max": 1.5548406839370728,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/69880/64/S/reconstruction.ply",
+          "wall_seconds": 7.461828583851457,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.02180428823784327,
+            "chamfer_l2_squared": 0.0005920612713634296,
+            "fscore": 0.1333977227241537,
+            "precision": 0.131591796875,
+            "recall": 0.13525390625,
+            "hd95": 0.041772640646888834,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 7.433307044673711,
+          "extraction_grid_and_export_seconds": 0.02852153917774558,
+          "watertight": true,
+          "connected_components": 13,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.0009204491464325306,
+            "ref_to_pred_mean": 0.001398865914011349,
+            "pred_to_ref_p95": 0.0056548971155013505,
+            "ref_to_pred_p95": 0.008425125995788901,
+            "surface_precision": 0.99267578125,
+            "surface_recall": 0.968994140625,
+            "surface_fscore": 0.9806920163736776,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.96252329106654,
+            "signed_cosine": 0.9614301613585333
+          }
+        }
+      },
+      {
+        "mesh": "69880",
+        "arm": "C",
+        "config": {
+          "mesh": "69880",
+          "dataset": "data/thingi10k_dev_v1/69880.npz",
+          "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+          "raw_mesh": "data/raw_meshes/69880.stl",
+          "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+          "bank": "sparse128k",
+          "routing": "shifted",
+          "beta": 80.0,
+          "stable_shifted": true,
+          "qk_temperature": null,
+          "content_attention": "original",
+          "content_temperature": 1.0,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 5,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              0.0,
+              0.0,
+              33.02
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                -28.575,
+                -38.1,
+                0.0
+              ],
+              [
+                28.575,
+                38.1,
+                66.04
+              ]
+            ],
+            "scale": 0.02099737532808399
+          },
+          "selected_step": 16250,
+          "validation_mae": 0.0004901210777461529
+        },
+        "checkpoint": "mia_runs/combo_69880_sparse128k_shifted_beta80_steps20000_best_validation_stable_qk_pilot_density_20261214/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 64,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.031746031746031744,
+          "n_field_queries": 262144,
+          "n_vertices": 8290,
+          "n_faces": 16564,
+          "field_min": -0.059680189937353134,
+          "field_max": 1.5508023500442505,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/69880/64/C/reconstruction.ply",
+          "wall_seconds": 7.169342041946948,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.02176162606896783,
+            "chamfer_l2_squared": 0.0005904691807502506,
+            "fscore": 0.13255217325621546,
+            "precision": 0.134033203125,
+            "recall": 0.131103515625,
+            "hd95": 0.04227570357629394,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 7.157001793384552,
+          "extraction_grid_and_export_seconds": 0.012340248562395573,
+          "watertight": true,
+          "connected_components": 7,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.0010021653818709677,
+            "ref_to_pred_mean": 0.0014623252794926569,
+            "pred_to_ref_p95": 0.006046457480709477,
+            "ref_to_pred_p95": 0.00860105304660295,
+            "surface_precision": 0.9873046875,
+            "surface_recall": 0.96435546875,
+            "surface_fscore": 0.9756951502689517,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.9606035600870517,
+            "signed_cosine": 0.9602108784249126
+          }
+        }
+      },
+      {
+        "mesh": "69880",
+        "arm": "E",
+        "config": {
+          "mesh": "69880",
+          "dataset": "data/thingi10k_dev_v1/69880.npz",
+          "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+          "raw_mesh": "data/raw_meshes/69880.stl",
+          "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+          "bank": "sparse128k",
+          "routing": "shifted",
+          "beta": 80.0,
+          "stable_shifted": true,
+          "qk_temperature": 0.5,
+          "content_attention": "l2_normalized",
+          "content_temperature": 0.5,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 5,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              0.0,
+              0.0,
+              33.02
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                -28.575,
+                -38.1,
+                0.0
+              ],
+              [
+                28.575,
+                38.1,
+                66.04
+              ]
+            ],
+            "scale": 0.02099737532808399
+          },
+          "selected_step": 20000,
+          "validation_mae": 0.0004910779534839094
+        },
+        "checkpoint": "mia_runs/combo_69880_sparse128k_shifted_beta80_steps20000_best_validation_stable_qk_tau0.5_qk_pilot_density_20261214/final.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 64,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.031746031746031744,
+          "n_field_queries": 262144,
+          "n_vertices": 8236,
+          "n_faces": 16468,
+          "field_min": -0.0587453693151474,
+          "field_max": 1.5550572872161865,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/69880/64/E/reconstruction.ply",
+          "wall_seconds": 7.103792916983366,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.02179616392575242,
+            "chamfer_l2_squared": 0.0005985688155914822,
+            "fscore": 0.14196766847592435,
+            "precision": 0.14208984375,
+            "recall": 0.141845703125,
+            "hd95": 0.04209129366723533,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 7.093033125158399,
+          "extraction_grid_and_export_seconds": 0.010759791824966669,
+          "watertight": true,
+          "connected_components": 4,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.0009838663302303447,
+            "ref_to_pred_mean": 0.001463026481164728,
+            "pred_to_ref_p95": 0.00613702324438793,
+            "ref_to_pred_p95": 0.008691410051896532,
+            "surface_precision": 0.989501953125,
+            "surface_recall": 0.96484375,
+            "surface_fscore": 0.9770172938788257,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.9615285970146455,
+            "signed_cosine": 0.9605332609823884
+          }
+        }
+      },
+      {
+        "mesh": "69880",
+        "arm": "S",
+        "config": {
+          "stable_shifted": false,
+          "qk_temperature": null,
+          "content_temperature": 1.0,
+          "content_attention": "original",
+          "mesh": "69880",
+          "dataset": "data/thingi10k_dev_v1/69880.npz",
+          "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+          "raw_mesh": "data/raw_meshes/69880.stl",
+          "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+          "bank": "sparse128k",
+          "routing": "sparse",
+          "beta": null,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 4,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              0.0,
+              0.0,
+              33.02
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                -28.575,
+                -38.1,
+                0.0
+              ],
+              [
+                28.575,
+                38.1,
+                66.04
+              ]
+            ],
+            "scale": 0.02099737532808399
+          },
+          "selected_step": 15750,
+          "validation_mae": 0.0005240442114882171
+        },
+        "checkpoint": "mia_runs/combo_69880_sparse128k_sparse_steps20000_best_validation/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 128,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.015748031496062992,
+          "n_field_queries": 2097152,
+          "n_vertices": 33433,
+          "n_faces": 66714,
+          "field_min": -0.05718472599983215,
+          "field_max": 1.5548406839370728,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/69880/128/S/reconstruction.ply",
+          "wall_seconds": 56.34708029218018,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.02143283046712106,
+            "chamfer_l2_squared": 0.0005775298223989297,
+            "fscore": 0.1522137505012029,
+            "precision": 0.151123046875,
+            "recall": 0.1533203125,
+            "hd95": 0.0411132332734986,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 56.26383014395833,
+          "extraction_grid_and_export_seconds": 0.0832501482218504,
+          "watertight": true,
+          "connected_components": 41,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.0003314100809708086,
+            "ref_to_pred_mean": 0.0004304157988988445,
+            "pred_to_ref_p95": 0.0018885963194241184,
+            "ref_to_pred_p95": 0.0028526132877827724,
+            "surface_precision": 0.99853515625,
+            "surface_recall": 0.99951171875,
+            "surface_fscore": 0.9990231988483627,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.9772431440917495,
+            "signed_cosine": 0.9766393051227913
+          }
+        }
+      },
+      {
+        "mesh": "69880",
+        "arm": "C",
+        "config": {
+          "mesh": "69880",
+          "dataset": "data/thingi10k_dev_v1/69880.npz",
+          "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+          "raw_mesh": "data/raw_meshes/69880.stl",
+          "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+          "bank": "sparse128k",
+          "routing": "shifted",
+          "beta": 80.0,
+          "stable_shifted": true,
+          "qk_temperature": null,
+          "content_attention": "original",
+          "content_temperature": 1.0,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 5,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              0.0,
+              0.0,
+              33.02
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                -28.575,
+                -38.1,
+                0.0
+              ],
+              [
+                28.575,
+                38.1,
+                66.04
+              ]
+            ],
+            "scale": 0.02099737532808399
+          },
+          "selected_step": 16250,
+          "validation_mae": 0.0004901210777461529
+        },
+        "checkpoint": "mia_runs/combo_69880_sparse128k_shifted_beta80_steps20000_best_validation_stable_qk_pilot_density_20261214/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 128,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.015748031496062992,
+          "n_field_queries": 2097152,
+          "n_vertices": 33410,
+          "n_faces": 66644,
+          "field_min": -0.060046128928661346,
+          "field_max": 1.5508023500442505,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/69880/128/C/reconstruction.ply",
+          "wall_seconds": 57.95046908315271,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.02161262246194182,
+            "chamfer_l2_squared": 0.0005901073281534997,
+            "fscore": 0.14965183077589722,
+            "precision": 0.148681640625,
+            "recall": 0.150634765625,
+            "hd95": 0.04224091197144954,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 57.85584865324199,
+          "extraction_grid_and_export_seconds": 0.0946204299107194,
+          "watertight": true,
+          "connected_components": 47,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.00033122446202569046,
+            "ref_to_pred_mean": 0.00042406971285551784,
+            "pred_to_ref_p95": 0.0018790253614314884,
+            "ref_to_pred_p95": 0.002758819300146432,
+            "surface_precision": 0.999267578125,
+            "surface_recall": 1.0,
+            "surface_fscore": 0.9996336549029186,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.977807509607728,
+            "signed_cosine": 0.9768538407943889
+          }
+        }
+      },
+      {
+        "mesh": "69880",
+        "arm": "E",
+        "config": {
+          "mesh": "69880",
+          "dataset": "data/thingi10k_dev_v1/69880.npz",
+          "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+          "raw_mesh": "data/raw_meshes/69880.stl",
+          "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+          "bank": "sparse128k",
+          "routing": "shifted",
+          "beta": 80.0,
+          "stable_shifted": true,
+          "qk_temperature": 0.5,
+          "content_attention": "l2_normalized",
+          "content_temperature": 0.5,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 5,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              0.0,
+              0.0,
+              33.02
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                -28.575,
+                -38.1,
+                0.0
+              ],
+              [
+                28.575,
+                38.1,
+                66.04
+              ]
+            ],
+            "scale": 0.02099737532808399
+          },
+          "selected_step": 20000,
+          "validation_mae": 0.0004910779534839094
+        },
+        "checkpoint": "mia_runs/combo_69880_sparse128k_shifted_beta80_steps20000_best_validation_stable_qk_tau0.5_qk_pilot_density_20261214/final.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 128,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.015748031496062992,
+          "n_field_queries": 2097152,
+          "n_vertices": 32958,
+          "n_faces": 65828,
+          "field_min": -0.06224910169839859,
+          "field_max": 1.5550572872161865,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/69880/128/E/reconstruction.ply",
+          "wall_seconds": 56.762288957834244,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.021490700096035223,
+            "chamfer_l2_squared": 0.0005868018953578762,
+            "fscore": 0.15671964746397976,
+            "precision": 0.155029296875,
+            "recall": 0.158447265625,
+            "hd95": 0.04161834641701517,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 56.677204011939466,
+          "extraction_grid_and_export_seconds": 0.08508494589477777,
+          "watertight": true,
+          "connected_components": 25,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.0003042829148784818,
+            "ref_to_pred_mean": 0.00041910590028154475,
+            "pred_to_ref_p95": 0.0017872084759993866,
+            "ref_to_pred_p95": 0.0027763836438054967,
+            "surface_precision": 0.999755859375,
+            "surface_recall": 0.999755859375,
+            "surface_fscore": 0.999755859375,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.9800920692429218,
+            "signed_cosine": 0.9799172584290643
+          }
+        }
+      }
+    ]
+  },
+  "400237": {
+    "protocol": {
+      "bounds": [
+        -1,
+        1
+      ],
+      "zero_level": 0.0,
+      "resolutions": [
+        64,
+        128
+      ],
+      "chunk_size": 2048,
+      "samples": 4096,
+      "fscore_threshold": 0.01,
+      "point_sample_seed": 8675309,
+      "point_reference_seed": 8675310,
+      "triangle_sample_seed": 0,
+      "triangle_reference_seed": 1,
+      "normal_seeds": [
+        420,
+        421
+      ],
+      "camera_direction": [
+        0.55,
+        -1.0,
+        0.65
+      ]
+    },
+    "rows": [
+      {
+        "mesh": "400237",
+        "arm": "S",
+        "config": {
+          "mesh": "400237",
+          "dataset": "data/thingi10k_dev_v1/400237.npz",
+          "dataset_sha256": "3c5080ae83d086fc5b9b67f96c034ed46c9ed33592ecbd387f0da51af3a2acfe",
+          "raw_mesh": "data/raw_meshes/400237.stl",
+          "source_sha256": "540fc23d9e7e647af969b86ef609fd7dff78ecea0ddbeae0ca91cbbf418bf540",
+          "bank": "sparse128k",
+          "routing": "sparse",
+          "beta": null,
+          "stable_shifted": false,
+          "qk_temperature": null,
+          "content_attention": "original",
+          "content_temperature": 1.0,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 4,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              68.70660018920898,
+              107.84969711303711,
+              13.347899913787842
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                20.700599670410156,
+                100.35669708251953,
+                12.331899642944336
+              ],
+              [
+                116.71260070800781,
+                115.34269714355469,
+                14.363900184631348
+              ]
+            ],
+            "scale": 0.016664583413624
+          },
+          "selected_step": 19000,
+          "validation_mae": 0.0006136589800007641
+        },
+        "checkpoint": "mia_runs/combo_400237_sparse128k_sparse_steps20000_best_validation_qk_pilot_geometry_400237_20261214/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 64,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.031746031746031744,
+          "n_field_queries": 262144,
+          "n_vertices": 1225,
+          "n_faces": 2462,
+          "field_min": -0.0029044037219136953,
+          "field_max": 1.334518313407898,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/400237/64/S/reconstruction.ply",
+          "wall_seconds": 0.693461415823549,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.010088512088574121,
+            "chamfer_l2_squared": 0.00013418631732199448,
+            "fscore": 0.547451087632714,
+            "precision": 0.601318359375,
+            "recall": 0.50244140625,
+            "hd95": 0.024270331848834883,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 0.6783880828879774,
+          "extraction_grid_and_export_seconds": 0.01507333293557167,
+          "watertight": true,
+          "connected_components": 3,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.002365680206831408,
+            "ref_to_pred_mean": 0.006233923689128774,
+            "pred_to_ref_p95": 0.011681285549362439,
+            "ref_to_pred_p95": 0.021558790670055526,
+            "surface_precision": 0.926025390625,
+            "surface_recall": 0.688720703125,
+            "surface_fscore": 0.7899357807538933,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.7713179510799275,
+            "signed_cosine": 0.6865331507810974
+          }
+        }
+      },
+      {
+        "mesh": "400237",
+        "arm": "C",
+        "config": {
+          "mesh": "400237",
+          "dataset": "data/thingi10k_dev_v1/400237.npz",
+          "dataset_sha256": "3c5080ae83d086fc5b9b67f96c034ed46c9ed33592ecbd387f0da51af3a2acfe",
+          "raw_mesh": "data/raw_meshes/400237.stl",
+          "source_sha256": "540fc23d9e7e647af969b86ef609fd7dff78ecea0ddbeae0ca91cbbf418bf540",
+          "bank": "sparse128k",
+          "routing": "shifted",
+          "beta": 80.0,
+          "stable_shifted": true,
+          "qk_temperature": null,
+          "content_attention": "original",
+          "content_temperature": 1.0,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 5,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              68.70660018920898,
+              107.84969711303711,
+              13.347899913787842
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                20.700599670410156,
+                100.35669708251953,
+                12.331899642944336
+              ],
+              [
+                116.71260070800781,
+                115.34269714355469,
+                14.363900184631348
+              ]
+            ],
+            "scale": 0.016664583413624
+          },
+          "selected_step": 20000,
+          "validation_mae": 0.0005438044900074601
+        },
+        "checkpoint": "mia_runs/combo_400237_sparse128k_shifted_beta80_steps20000_best_validation_stable_qk_pilot_geometry_400237_20261214/final.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 64,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.031746031746031744,
+          "n_field_queries": 262144,
+          "n_vertices": 1229,
+          "n_faces": 2482,
+          "field_min": -0.002926709596067667,
+          "field_max": 1.3382946252822876,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/400237/64/C/reconstruction.ply",
+          "wall_seconds": 0.7646829169243574,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.010042284135597554,
+            "chamfer_l2_squared": 0.00013311754988835407,
+            "fscore": 0.551231392670517,
+            "precision": 0.599365234375,
+            "recall": 0.51025390625,
+            "hd95": 0.023946716105006927,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 0.7521774196065962,
+          "extraction_grid_and_export_seconds": 0.012505497317761183,
+          "watertight": true,
+          "connected_components": 3,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.002519299927430119,
+            "ref_to_pred_mean": 0.006189793041257185,
+            "pred_to_ref_p95": 0.011718434292460563,
+            "ref_to_pred_p95": 0.02151044089976408,
+            "surface_precision": 0.916259765625,
+            "surface_recall": 0.687255859375,
+            "surface_fscore": 0.7854053715695417,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.7776983197798577,
+            "signed_cosine": 0.6969357311548956
+          }
+        }
+      },
+      {
+        "mesh": "400237",
+        "arm": "E",
+        "config": {
+          "mesh": "400237",
+          "dataset": "data/thingi10k_dev_v1/400237.npz",
+          "dataset_sha256": "3c5080ae83d086fc5b9b67f96c034ed46c9ed33592ecbd387f0da51af3a2acfe",
+          "raw_mesh": "data/raw_meshes/400237.stl",
+          "source_sha256": "540fc23d9e7e647af969b86ef609fd7dff78ecea0ddbeae0ca91cbbf418bf540",
+          "bank": "sparse128k",
+          "routing": "shifted",
+          "beta": 80.0,
+          "stable_shifted": true,
+          "qk_temperature": 0.5,
+          "content_attention": "l2_normalized",
+          "content_temperature": 0.5,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 5,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              68.70660018920898,
+              107.84969711303711,
+              13.347899913787842
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                20.700599670410156,
+                100.35669708251953,
+                12.331899642944336
+              ],
+              [
+                116.71260070800781,
+                115.34269714355469,
+                14.363900184631348
+              ]
+            ],
+            "scale": 0.016664583413624
+          },
+          "selected_step": 18000,
+          "validation_mae": 0.0004960783990100026
+        },
+        "checkpoint": "mia_runs/combo_400237_sparse128k_shifted_beta80_steps20000_best_validation_stable_qk_tau0.5_qk_pilot_geometry_400237_20261214/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 64,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.031746031746031744,
+          "n_field_queries": 262144,
+          "n_vertices": 1232,
+          "n_faces": 2476,
+          "field_min": -0.0025083296932280064,
+          "field_max": 1.3384463787078857,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/400237/64/E/reconstruction.ply",
+          "wall_seconds": 0.8290478331036866,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.010230659033323151,
+            "chamfer_l2_squared": 0.00014404903937214182,
+            "fscore": 0.5536874880621043,
+            "precision": 0.61474609375,
+            "recall": 0.503662109375,
+            "hd95": 0.02694943133142595,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 0.8130060913972557,
+          "extraction_grid_and_export_seconds": 0.016041741706430912,
+          "watertight": true,
+          "connected_components": 3,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.0024945484613059965,
+            "ref_to_pred_mean": 0.006530978668866157,
+            "pred_to_ref_p95": 0.012019694269695468,
+            "ref_to_pred_p95": 0.02269841604178374,
+            "surface_precision": 0.91064453125,
+            "surface_recall": 0.67724609375,
+            "surface_fscore": 0.7767921062999692,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.7734206105144398,
+            "signed_cosine": 0.6892666677954884
+          }
+        }
+      },
+      {
+        "mesh": "400237",
+        "arm": "S",
+        "config": {
+          "mesh": "400237",
+          "dataset": "data/thingi10k_dev_v1/400237.npz",
+          "dataset_sha256": "3c5080ae83d086fc5b9b67f96c034ed46c9ed33592ecbd387f0da51af3a2acfe",
+          "raw_mesh": "data/raw_meshes/400237.stl",
+          "source_sha256": "540fc23d9e7e647af969b86ef609fd7dff78ecea0ddbeae0ca91cbbf418bf540",
+          "bank": "sparse128k",
+          "routing": "sparse",
+          "beta": null,
+          "stable_shifted": false,
+          "qk_temperature": null,
+          "content_attention": "original",
+          "content_temperature": 1.0,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 4,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              68.70660018920898,
+              107.84969711303711,
+              13.347899913787842
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                20.700599670410156,
+                100.35669708251953,
+                12.331899642944336
+              ],
+              [
+                116.71260070800781,
+                115.34269714355469,
+                14.363900184631348
+              ]
+            ],
+            "scale": 0.016664583413624
+          },
+          "selected_step": 19000,
+          "validation_mae": 0.0006136589800007641
+        },
+        "checkpoint": "mia_runs/combo_400237_sparse128k_sparse_steps20000_best_validation_qk_pilot_geometry_400237_20261214/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 128,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.015748031496062992,
+          "n_field_queries": 2097152,
+          "n_vertices": 4038,
+          "n_faces": 8140,
+          "field_min": -0.009311972185969353,
+          "field_max": 1.334518313407898,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/400237/128/S/reconstruction.ply",
+          "wall_seconds": 4.256115874741226,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.008076865695377014,
+            "chamfer_l2_squared": 8.167363868726845e-05,
+            "fscore": 0.7124823720350231,
+            "precision": 0.72705078125,
+            "recall": 0.698486328125,
+            "hd95": 0.015654935967404214,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 4.201474151574075,
+          "extraction_grid_and_export_seconds": 0.05464172316715121,
+          "watertight": true,
+          "connected_components": 3,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.0010034255126629213,
+            "ref_to_pred_mean": 0.0022616298734151924,
+            "pred_to_ref_p95": 0.003983351231177205,
+            "ref_to_pred_p95": 0.009130174529530327,
+            "surface_precision": 1.0,
+            "surface_recall": 0.959228515625,
+            "surface_fscore": 0.979190031152648,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.8575972284261402,
+            "signed_cosine": 0.8082219683335965
+          }
+        }
+      },
+      {
+        "mesh": "400237",
+        "arm": "C",
+        "config": {
+          "mesh": "400237",
+          "dataset": "data/thingi10k_dev_v1/400237.npz",
+          "dataset_sha256": "3c5080ae83d086fc5b9b67f96c034ed46c9ed33592ecbd387f0da51af3a2acfe",
+          "raw_mesh": "data/raw_meshes/400237.stl",
+          "source_sha256": "540fc23d9e7e647af969b86ef609fd7dff78ecea0ddbeae0ca91cbbf418bf540",
+          "bank": "sparse128k",
+          "routing": "shifted",
+          "beta": 80.0,
+          "stable_shifted": true,
+          "qk_temperature": null,
+          "content_attention": "original",
+          "content_temperature": 1.0,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 5,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              68.70660018920898,
+              107.84969711303711,
+              13.347899913787842
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                20.700599670410156,
+                100.35669708251953,
+                12.331899642944336
+              ],
+              [
+                116.71260070800781,
+                115.34269714355469,
+                14.363900184631348
+              ]
+            ],
+            "scale": 0.016664583413624
+          },
+          "selected_step": 20000,
+          "validation_mae": 0.0005438044900074601
+        },
+        "checkpoint": "mia_runs/combo_400237_sparse128k_shifted_beta80_steps20000_best_validation_stable_qk_pilot_geometry_400237_20261214/final.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 128,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.015748031496062992,
+          "n_field_queries": 2097152,
+          "n_vertices": 4040,
+          "n_faces": 8140,
+          "field_min": -0.009424788877367973,
+          "field_max": 1.3382946252822876,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/400237/128/C/reconstruction.ply",
+          "wall_seconds": 6.426552332937717,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.007969529324855881,
+            "chamfer_l2_squared": 7.965378788003295e-05,
+            "fscore": 0.7232633469034762,
+            "precision": 0.73291015625,
+            "recall": 0.7138671875,
+            "hd95": 0.015317716886188026,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 6.359602699521929,
+          "extraction_grid_and_export_seconds": 0.06694963341578841,
+          "watertight": true,
+          "connected_components": 3,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.0009928058580447976,
+            "ref_to_pred_mean": 0.0022205035146399266,
+            "pred_to_ref_p95": 0.0038463130673873592,
+            "ref_to_pred_p95": 0.008934008132455531,
+            "surface_precision": 1.0,
+            "surface_recall": 0.96142578125,
+            "surface_fscore": 0.9803335822753299,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.854334544328582,
+            "signed_cosine": 0.8067371544078421
+          }
+        }
+      },
+      {
+        "mesh": "400237",
+        "arm": "E",
+        "config": {
+          "mesh": "400237",
+          "dataset": "data/thingi10k_dev_v1/400237.npz",
+          "dataset_sha256": "3c5080ae83d086fc5b9b67f96c034ed46c9ed33592ecbd387f0da51af3a2acfe",
+          "raw_mesh": "data/raw_meshes/400237.stl",
+          "source_sha256": "540fc23d9e7e647af969b86ef609fd7dff78ecea0ddbeae0ca91cbbf418bf540",
+          "bank": "sparse128k",
+          "routing": "shifted",
+          "beta": 80.0,
+          "stable_shifted": true,
+          "qk_temperature": 0.5,
+          "content_attention": "l2_normalized",
+          "content_temperature": 0.5,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 5,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              68.70660018920898,
+              107.84969711303711,
+              13.347899913787842
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                20.700599670410156,
+                100.35669708251953,
+                12.331899642944336
+              ],
+              [
+                116.71260070800781,
+                115.34269714355469,
+                14.363900184631348
+              ]
+            ],
+            "scale": 0.016664583413624
+          },
+          "selected_step": 18000,
+          "validation_mae": 0.0004960783990100026
+        },
+        "checkpoint": "mia_runs/combo_400237_sparse128k_shifted_beta80_steps20000_best_validation_stable_qk_tau0.5_qk_pilot_geometry_400237_20261214/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 128,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.015748031496062992,
+          "n_field_queries": 2097152,
+          "n_vertices": 4039,
+          "n_faces": 8142,
+          "field_min": -0.009150801226496696,
+          "field_max": 1.3384463787078857,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/400237/128/E/reconstruction.ply",
+          "wall_seconds": 5.697749499697238,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.008035769189576374,
+            "chamfer_l2_squared": 8.079012887351084e-05,
+            "fscore": 0.7159907573610874,
+            "precision": 0.72802734375,
+            "recall": 0.704345703125,
+            "hd95": 0.015690093627699343,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 5.652324404101819,
+          "extraction_grid_and_export_seconds": 0.04542509559541941,
+          "watertight": true,
+          "connected_components": 3,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.0010005757404776155,
+            "ref_to_pred_mean": 0.002309664129041166,
+            "pred_to_ref_p95": 0.0038646731510598047,
+            "ref_to_pred_p95": 0.009241863237759756,
+            "surface_precision": 1.0,
+            "surface_recall": 0.958251953125,
+            "surface_fscore": 0.978680962473507,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.857797653286279,
+            "signed_cosine": 0.8080747755240381
+          }
+        }
+      }
+    ]
+  },
+  "1036318": {
+    "protocol": {
+      "bounds": [
+        -1,
+        1
+      ],
+      "zero_level": 0.0,
+      "resolutions": [
+        64,
+        128
+      ],
+      "chunk_size": 2048,
+      "samples": 4096,
+      "fscore_threshold": 0.01,
+      "point_sample_seed": 8675309,
+      "point_reference_seed": 8675310,
+      "triangle_sample_seed": 0,
+      "triangle_reference_seed": 1,
+      "normal_seeds": [
+        420,
+        421
+      ],
+      "camera_direction": [
+        0.55,
+        -1.0,
+        0.65
+      ]
+    },
+    "rows": [
+      {
+        "mesh": "1036318",
+        "arm": "S",
+        "config": {
+          "mesh": "1036318",
+          "dataset": "data/thingi10k_dev_v1/1036318.npz",
+          "dataset_sha256": "36879e0be7c8cef900c582289d7412098bd49976922d70c1e0274c6f2d13a158",
+          "raw_mesh": "data/raw_meshes/1036318.stl",
+          "source_sha256": "0c772cfa411df51cb816256676dfab7376ae7e9cc9489d87ef4d883fba00d2eb",
+          "bank": "sparse128k",
+          "routing": "sparse",
+          "beta": null,
+          "stable_shifted": false,
+          "qk_temperature": null,
+          "content_attention": "original",
+          "content_temperature": 1.0,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 4,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              77.0896435,
+              29.210349,
+              77.089996
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                50.117443,
+                2.2292,
+                66.866493
+              ],
+              [
+                104.061844,
+                56.191498,
+                87.313499
+              ]
+            ],
+            "scale": 0.029650331051505628
+          },
+          "selected_step": 15750,
+          "validation_mae": 0.0006050853990018368
+        },
+        "checkpoint": "mia_runs/combo_1036318_sparse128k_sparse_steps20000_best_validation_qk_pilot_geometry_1036318_20261214/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 64,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.031746031746031744,
+          "n_field_queries": 262144,
+          "n_vertices": 11788,
+          "n_faces": 23592,
+          "field_min": -0.1302710622549057,
+          "field_max": 0.9808244705200195,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/1036318/64/S/reconstruction.ply",
+          "wall_seconds": 1.770611667074263,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.022719733179060307,
+            "chamfer_l2_squared": 0.0006500146230205073,
+            "fscore": 0.1342733487215909,
+            "precision": 0.135009765625,
+            "recall": 0.133544921875,
+            "hd95": 0.044093302466403285,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 1.759782134089619,
+          "extraction_grid_and_export_seconds": 0.010829532984644175,
+          "watertight": true,
+          "connected_components": 5,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.0014135411261107773,
+            "ref_to_pred_mean": 0.0022294611950655174,
+            "pred_to_ref_p95": 0.007034233732559484,
+            "ref_to_pred_p95": 0.011214711643887426,
+            "surface_precision": 0.988037109375,
+            "surface_recall": 0.9365234375,
+            "surface_fscore": 0.96159085413231,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.9244746241618738,
+            "signed_cosine": 0.9153708815737821
+          }
+        }
+      },
+      {
+        "mesh": "1036318",
+        "arm": "C",
+        "config": {
+          "mesh": "1036318",
+          "dataset": "data/thingi10k_dev_v1/1036318.npz",
+          "dataset_sha256": "36879e0be7c8cef900c582289d7412098bd49976922d70c1e0274c6f2d13a158",
+          "raw_mesh": "data/raw_meshes/1036318.stl",
+          "source_sha256": "0c772cfa411df51cb816256676dfab7376ae7e9cc9489d87ef4d883fba00d2eb",
+          "bank": "sparse128k",
+          "routing": "shifted",
+          "beta": 80.0,
+          "stable_shifted": true,
+          "qk_temperature": null,
+          "content_attention": "original",
+          "content_temperature": 1.0,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 5,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              77.0896435,
+              29.210349,
+              77.089996
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                50.117443,
+                2.2292,
+                66.866493
+              ],
+              [
+                104.061844,
+                56.191498,
+                87.313499
+              ]
+            ],
+            "scale": 0.029650331051505628
+          },
+          "selected_step": 17500,
+          "validation_mae": 0.0005294406437315047
+        },
+        "checkpoint": "mia_runs/combo_1036318_sparse128k_shifted_beta80_steps20000_best_validation_stable_qk_pilot_geometry_1036318_20261214/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 64,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.031746031746031744,
+          "n_field_queries": 262144,
+          "n_vertices": 11770,
+          "n_faces": 23564,
+          "field_min": -0.13523738086223602,
+          "field_max": 0.979526162147522,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/1036318/64/C/reconstruction.ply",
+          "wall_seconds": 1.913533250335604,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.023119940618368508,
+            "chamfer_l2_squared": 0.0006677148744533252,
+            "fscore": 0.1280423319828408,
+            "precision": 0.129150390625,
+            "recall": 0.126953125,
+            "hd95": 0.04429212246116656,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 1.902161127422005,
+          "extraction_grid_and_export_seconds": 0.011372122913599014,
+          "watertight": true,
+          "connected_components": 4,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.0014590323297214004,
+            "ref_to_pred_mean": 0.002222639329339533,
+            "pred_to_ref_p95": 0.007005502396288648,
+            "ref_to_pred_p95": 0.011274770732007961,
+            "surface_precision": 0.98583984375,
+            "surface_recall": 0.935791015625,
+            "surface_fscore": 0.9601636694432093,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.9241848575822198,
+            "signed_cosine": 0.9149446145524833
+          }
+        }
+      },
+      {
+        "mesh": "1036318",
+        "arm": "E",
+        "config": {
+          "mesh": "1036318",
+          "dataset": "data/thingi10k_dev_v1/1036318.npz",
+          "dataset_sha256": "36879e0be7c8cef900c582289d7412098bd49976922d70c1e0274c6f2d13a158",
+          "raw_mesh": "data/raw_meshes/1036318.stl",
+          "source_sha256": "0c772cfa411df51cb816256676dfab7376ae7e9cc9489d87ef4d883fba00d2eb",
+          "bank": "sparse128k",
+          "routing": "shifted",
+          "beta": 80.0,
+          "stable_shifted": true,
+          "qk_temperature": 0.5,
+          "content_attention": "l2_normalized",
+          "content_temperature": 0.5,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 5,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              77.0896435,
+              29.210349,
+              77.089996
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                50.117443,
+                2.2292,
+                66.866493
+              ],
+              [
+                104.061844,
+                56.191498,
+                87.313499
+              ]
+            ],
+            "scale": 0.029650331051505628
+          },
+          "selected_step": 17250,
+          "validation_mae": 0.0005189062794670463
+        },
+        "checkpoint": "mia_runs/combo_1036318_sparse128k_shifted_beta80_steps20000_best_validation_stable_qk_tau0.5_qk_pilot_geometry_1036318_20261214/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 64,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.031746031746031744,
+          "n_field_queries": 262144,
+          "n_vertices": 11701,
+          "n_faces": 23422,
+          "field_min": -0.13351476192474365,
+          "field_max": 0.9791091084480286,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/1036318/64/E/reconstruction.ply",
+          "wall_seconds": 1.9325690832920372,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.023062406036764238,
+            "chamfer_l2_squared": 0.0006612207539284093,
+            "fscore": 0.12401574803149606,
+            "precision": 0.123046875,
+            "recall": 0.125,
+            "hd95": 0.04429354619268483,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 1.9200261239893734,
+          "extraction_grid_and_export_seconds": 0.012542959302663803,
+          "watertight": true,
+          "connected_components": 2,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.001362796154597934,
+            "ref_to_pred_mean": 0.002227339097594219,
+            "pred_to_ref_p95": 0.006727006487501019,
+            "ref_to_pred_p95": 0.011123869395585514,
+            "surface_precision": 0.990966796875,
+            "surface_recall": 0.93798828125,
+            "surface_fscore": 0.9637500148319833,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.9239635253782186,
+            "signed_cosine": 0.9165216621387856
+          }
+        }
+      },
+      {
+        "mesh": "1036318",
+        "arm": "S",
+        "config": {
+          "mesh": "1036318",
+          "dataset": "data/thingi10k_dev_v1/1036318.npz",
+          "dataset_sha256": "36879e0be7c8cef900c582289d7412098bd49976922d70c1e0274c6f2d13a158",
+          "raw_mesh": "data/raw_meshes/1036318.stl",
+          "source_sha256": "0c772cfa411df51cb816256676dfab7376ae7e9cc9489d87ef4d883fba00d2eb",
+          "bank": "sparse128k",
+          "routing": "sparse",
+          "beta": null,
+          "stable_shifted": false,
+          "qk_temperature": null,
+          "content_attention": "original",
+          "content_temperature": 1.0,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 4,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              77.0896435,
+              29.210349,
+              77.089996
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                50.117443,
+                2.2292,
+                66.866493
+              ],
+              [
+                104.061844,
+                56.191498,
+                87.313499
+              ]
+            ],
+            "scale": 0.029650331051505628
+          },
+          "selected_step": 15750,
+          "validation_mae": 0.0006050853990018368
+        },
+        "checkpoint": "mia_runs/combo_1036318_sparse128k_sparse_steps20000_best_validation_qk_pilot_geometry_1036318_20261214/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 128,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.015748031496062992,
+          "n_field_queries": 2097152,
+          "n_vertices": 48336,
+          "n_faces": 96620,
+          "field_min": -0.12893518805503845,
+          "field_max": 0.9808244705200195,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/1036318/128/S/reconstruction.ply",
+          "wall_seconds": 13.507261916995049,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.022824544899075084,
+            "chamfer_l2_squared": 0.0006570899969808998,
+            "fscore": 0.13195518472479187,
+            "precision": 0.132568359375,
+            "recall": 0.13134765625,
+            "hd95": 0.043832664434294386,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 13.429193461779505,
+          "extraction_grid_and_export_seconds": 0.07806845521554351,
+          "watertight": true,
+          "connected_components": 33,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.0005510025159259343,
+            "ref_to_pred_mean": 0.0006045366655859179,
+            "pred_to_ref_p95": 0.0027425408600737352,
+            "ref_to_pred_p95": 0.003226699489155561,
+            "surface_precision": 0.998291015625,
+            "surface_recall": 1.0,
+            "surface_fscore": 0.9991447770311546,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.961601438213162,
+            "signed_cosine": 0.9610166780762985
+          }
+        }
+      },
+      {
+        "mesh": "1036318",
+        "arm": "C",
+        "config": {
+          "mesh": "1036318",
+          "dataset": "data/thingi10k_dev_v1/1036318.npz",
+          "dataset_sha256": "36879e0be7c8cef900c582289d7412098bd49976922d70c1e0274c6f2d13a158",
+          "raw_mesh": "data/raw_meshes/1036318.stl",
+          "source_sha256": "0c772cfa411df51cb816256676dfab7376ae7e9cc9489d87ef4d883fba00d2eb",
+          "bank": "sparse128k",
+          "routing": "shifted",
+          "beta": 80.0,
+          "stable_shifted": true,
+          "qk_temperature": null,
+          "content_attention": "original",
+          "content_temperature": 1.0,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 5,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              77.0896435,
+              29.210349,
+              77.089996
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                50.117443,
+                2.2292,
+                66.866493
+              ],
+              [
+                104.061844,
+                56.191498,
+                87.313499
+              ]
+            ],
+            "scale": 0.029650331051505628
+          },
+          "selected_step": 17500,
+          "validation_mae": 0.0005294406437315047
+        },
+        "checkpoint": "mia_runs/combo_1036318_sparse128k_shifted_beta80_steps20000_best_validation_stable_qk_pilot_geometry_1036318_20261214/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 128,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.015748031496062992,
+          "n_field_queries": 2097152,
+          "n_vertices": 48165,
+          "n_faces": 96310,
+          "field_min": -0.13010764122009277,
+          "field_max": 0.979526162147522,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/1036318/128/C/reconstruction.ply",
+          "wall_seconds": 14.883321209345013,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.022828608149779796,
+            "chamfer_l2_squared": 0.000650522820522476,
+            "fscore": 0.1206997677578362,
+            "precision": 0.118896484375,
+            "recall": 0.12255859375,
+            "hd95": 0.04382377057500897,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 14.780678917188197,
+          "extraction_grid_and_export_seconds": 0.10264229215681553,
+          "watertight": true,
+          "connected_components": 25,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.0005840970311614367,
+            "ref_to_pred_mean": 0.0006033315748499514,
+            "pred_to_ref_p95": 0.0028384541489379295,
+            "ref_to_pred_p95": 0.0033846712387714463,
+            "surface_precision": 0.9970703125,
+            "surface_recall": 0.999755859375,
+            "surface_fscore": 0.9984112800311774,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.9631665457084431,
+            "signed_cosine": 0.9620269022314258
+          }
+        }
+      },
+      {
+        "mesh": "1036318",
+        "arm": "E",
+        "config": {
+          "mesh": "1036318",
+          "dataset": "data/thingi10k_dev_v1/1036318.npz",
+          "dataset_sha256": "36879e0be7c8cef900c582289d7412098bd49976922d70c1e0274c6f2d13a158",
+          "raw_mesh": "data/raw_meshes/1036318.stl",
+          "source_sha256": "0c772cfa411df51cb816256676dfab7376ae7e9cc9489d87ef4d883fba00d2eb",
+          "bank": "sparse128k",
+          "routing": "shifted",
+          "beta": 80.0,
+          "stable_shifted": true,
+          "qk_temperature": 0.5,
+          "content_attention": "l2_normalized",
+          "content_temperature": 0.5,
+          "seed": 0,
+          "fps_seed": 2026,
+          "training_steps": 20000,
+          "batch_size": 512,
+          "optimizer": "Adam",
+          "learning_rate": 0.001,
+          "device": "cpu",
+          "cpu_threads": 1,
+          "checkpoint_selection": "best_validation",
+          "anchor_count": 131072,
+          "active_experts": 4,
+          "retrieved_neighbors": 5,
+          "learned_parameters": 4268141,
+          "key_dimension": 32,
+          "state_dict_bytes": 20224999,
+          "anchor_bank_bytes": 19922944,
+          "normalization": {
+            "center": [
+              77.0896435,
+              29.210349,
+              77.089996
+            ],
+            "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+            "max_absolute_normalized_coordinate": 0.8,
+            "original_bounds": [
+              [
+                50.117443,
+                2.2292,
+                66.866493
+              ],
+              [
+                104.061844,
+                56.191498,
+                87.313499
+              ]
+            ],
+            "scale": 0.029650331051505628
+          },
+          "selected_step": 17250,
+          "validation_mae": 0.0005189062794670463
+        },
+        "checkpoint": "mia_runs/combo_1036318_sparse128k_shifted_beta80_steps20000_best_validation_stable_qk_tau0.5_qk_pilot_geometry_1036318_20261214/best.pt",
+        "surface": {
+          "status": "ok",
+          "grid_resolution": 128,
+          "bounds": [
+            -1.0,
+            1.0
+          ],
+          "grid_spacing": 0.015748031496062992,
+          "n_field_queries": 2097152,
+          "n_vertices": 47540,
+          "n_faces": 95088,
+          "field_min": -0.13081815838813782,
+          "field_max": 0.9791091084480286,
+          "touches_domain_boundary": false,
+          "mesh_path": "mia_runs/surface_qk_131k_20261214/1036318/128/E/reconstruction.ply",
+          "wall_seconds": 14.460306957829744,
+          "metrics": {
+            "status": "ok",
+            "chamfer_l1": 0.022725832789407104,
+            "chamfer_l2_squared": 0.0006525302148947304,
+            "fscore": 0.14001198779424587,
+            "precision": 0.140625,
+            "recall": 0.139404296875,
+            "hd95": 0.04389995377416743,
+            "n_pred_points": 4096,
+            "n_reference_points": 4096,
+            "fscore_threshold": 0.01
+          },
+          "field_seconds": 14.368809770327061,
+          "extraction_grid_and_export_seconds": 0.09149718750268221,
+          "watertight": true,
+          "connected_components": 11,
+          "triangle_metrics": {
+            "pred_to_ref_mean": 0.000519497059491339,
+            "ref_to_pred_mean": 0.0006039251829571936,
+            "pred_to_ref_p95": 0.002537005273674249,
+            "ref_to_pred_p95": 0.00327880057974265,
+            "surface_precision": 0.9990234375,
+            "surface_recall": 0.999755859375,
+            "surface_fscore": 0.9993895142451448,
+            "surface_samples": 4096,
+            "surface_threshold": 0.01
+          },
+          "normal_consistency": {
+            "unsigned_cosine": 0.9657840135218487,
+            "signed_cosine": 0.9652363244500346
+          }
+        }
+      }
+    ]
+  }
+}
