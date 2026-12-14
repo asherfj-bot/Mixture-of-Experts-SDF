@@ -1,0 +1,454 @@
+{
+  "combo_69880_c6_shifted_beta80_steps2000.json": {
+    "mesh": "69880",
+    "dataset": "data/thingi10k_dev_v1/69880.npz",
+    "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+    "raw_mesh": null,
+    "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+    "bank": "c6",
+    "routing": "shifted",
+    "beta": 80.0,
+    "seed": 0,
+    "fps_seed": 2026,
+    "training_steps": 2000,
+    "batch_size": 512,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "device": "cpu",
+    "cpu_threads": 1,
+    "checkpoint_selection": "final_update",
+    "anchor_count": 2048,
+    "active_experts": 4,
+    "retrieved_neighbors": 5,
+    "learned_parameters": 139373,
+    "key_dimension": 32,
+    "state_dict_bytes": 613351,
+    "anchor_bank_bytes": 311296,
+    "setup_seconds": 0.7047429587692022,
+    "training_seconds": 5.328805041965097,
+    "validation_mae": 0.002374612260609865,
+    "test_metrics": {
+      "field_mae": 0.0023899021204735332,
+      "rmse": 0.003971148874343596,
+      "near_mae": 0.0022118321192729005,
+      "outside_mae": 0.0025252047185931117,
+      "exterior_p99": 0.01398310154676439,
+      "sign_accuracy": 0.984619140625
+    }
+  },
+  "combo_69880_c6_sparse_steps2000.json": {
+    "mesh": "69880",
+    "dataset": "data/thingi10k_dev_v1/69880.npz",
+    "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+    "raw_mesh": null,
+    "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+    "bank": "c6",
+    "routing": "sparse",
+    "beta": null,
+    "seed": 0,
+    "fps_seed": 2026,
+    "training_steps": 2000,
+    "batch_size": 512,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "device": "cpu",
+    "cpu_threads": 1,
+    "checkpoint_selection": "final_update",
+    "anchor_count": 2048,
+    "active_experts": 4,
+    "retrieved_neighbors": 4,
+    "learned_parameters": 139373,
+    "key_dimension": 32,
+    "state_dict_bytes": 613351,
+    "anchor_bank_bytes": 311296,
+    "setup_seconds": 0.8244077912531793,
+    "training_seconds": 5.7886188752017915,
+    "validation_mae": 0.0023406767286360264,
+    "test_metrics": {
+      "field_mae": 0.002329453296804798,
+      "rmse": 0.004353678447000533,
+      "near_mae": 0.002119083656217738,
+      "outside_mae": 0.002489298069899628,
+      "exterior_p99": 0.016967775002121956,
+      "sign_accuracy": 0.98583984375
+    }
+  },
+  "combo_69880_sparse128k_shifted_beta80_steps20000_best_validation.json": {
+    "mesh": "69880",
+    "dataset": "data/thingi10k_dev_v1/69880.npz",
+    "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+    "raw_mesh": "data/raw_meshes/69880.stl",
+    "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+    "bank": "sparse128k",
+    "routing": "shifted",
+    "beta": 80.0,
+    "seed": 0,
+    "fps_seed": 2026,
+    "training_steps": 20000,
+    "batch_size": 512,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "device": "cpu",
+    "cpu_threads": 1,
+    "checkpoint_selection": "best_validation",
+    "anchor_count": 131072,
+    "active_experts": 4,
+    "retrieved_neighbors": 5,
+    "learned_parameters": 4268141,
+    "key_dimension": 32,
+    "state_dict_bytes": 20224999,
+    "anchor_bank_bytes": 19922944,
+    "normalization": {
+      "center": [
+        0.0,
+        0.0,
+        33.02
+      ],
+      "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+      "max_absolute_normalized_coordinate": 0.8,
+      "original_bounds": [
+        [
+          -28.575,
+          -38.1,
+          0.0
+        ],
+        [
+          28.575,
+          38.1,
+          66.04
+        ]
+      ],
+      "scale": 0.02099737532808399
+    },
+    "setup_seconds": 2.9040622911415994,
+    "training_seconds": 197.49131416063756,
+    "selected_step": 17250,
+    "validation_mae": 0.0005044508725404739,
+    "test_metrics": {
+      "field_mae": 0.0005175229339806509,
+      "rmse": 0.0015139692856645807,
+      "near_mae": 0.0002969717552712722,
+      "outside_mae": 0.0006851039262674548,
+      "exterior_p99": 0.004720919132232682,
+      "sign_accuracy": 0.99822998046875
+    },
+    "checkpoint": "mia_runs/combo_69880_sparse128k_shifted_beta80_steps20000_best_validation/best.pt",
+    "final_update": {
+      "selected_step": 20000,
+      "validation_mae": 0.0005945069715380669,
+      "test_metrics": {
+        "field_mae": 0.0006130209255911928,
+        "rmse": 0.0015219983500207035,
+        "near_mae": 0.000408984235181698,
+        "outside_mae": 0.0007680537449205985,
+        "exterior_p99": 0.004556093215942424,
+        "sign_accuracy": 0.99749755859375
+      },
+      "checkpoint": "mia_runs/combo_69880_sparse128k_shifted_beta80_steps20000_best_validation/final.pt"
+    },
+    "validation_interval": 250,
+    "loss_trajectory": "mia_runs/combo_69880_sparse128k_shifted_beta80_steps20000_best_validation/loss_trajectory.json"
+  },
+  "combo_69880_sparse128k_sparse_steps20000_best_validation.json": {
+    "mesh": "69880",
+    "dataset": "data/thingi10k_dev_v1/69880.npz",
+    "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+    "raw_mesh": "data/raw_meshes/69880.stl",
+    "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+    "bank": "sparse128k",
+    "routing": "sparse",
+    "beta": null,
+    "seed": 0,
+    "fps_seed": 2026,
+    "training_steps": 20000,
+    "batch_size": 512,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "device": "cpu",
+    "cpu_threads": 1,
+    "checkpoint_selection": "best_validation",
+    "anchor_count": 131072,
+    "active_experts": 4,
+    "retrieved_neighbors": 4,
+    "learned_parameters": 4268141,
+    "key_dimension": 32,
+    "state_dict_bytes": 20224999,
+    "anchor_bank_bytes": 19922944,
+    "normalization": {
+      "center": [
+        0.0,
+        0.0,
+        33.02
+      ],
+      "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+      "max_absolute_normalized_coordinate": 0.8,
+      "original_bounds": [
+        [
+          -28.575,
+          -38.1,
+          0.0
+        ],
+        [
+          28.575,
+          38.1,
+          66.04
+        ]
+      ],
+      "scale": 0.02099737532808399
+    },
+    "setup_seconds": 2.7044393331743777,
+    "training_seconds": 175.91788504412398,
+    "selected_step": 15750,
+    "validation_mae": 0.0005240442114882171,
+    "test_metrics": {
+      "field_mae": 0.0005441361736393119,
+      "rmse": 0.0015768009132891673,
+      "near_mae": 0.0003531669978455008,
+      "outside_mae": 0.0006892399276205599,
+      "exterior_p99": 0.004779125899076467,
+      "sign_accuracy": 0.9979248046875
+    },
+    "checkpoint": "mia_runs/combo_69880_sparse128k_sparse_steps20000_best_validation/best.pt",
+    "final_update": {
+      "selected_step": 20000,
+      "validation_mae": 0.0005334373563528061,
+      "test_metrics": {
+        "field_mae": 0.0005293472423100604,
+        "rmse": 0.0014063704685339997,
+        "near_mae": 0.0003459185335553885,
+        "outside_mae": 0.0006687215372327832,
+        "exterior_p99": 0.004544069170951877,
+        "sign_accuracy": 0.99774169921875
+      },
+      "checkpoint": "mia_runs/combo_69880_sparse128k_sparse_steps20000_best_validation/final.pt"
+    },
+    "validation_interval": 250,
+    "loss_trajectory": "mia_runs/combo_69880_sparse128k_sparse_steps20000_best_validation/loss_trajectory.json"
+  },
+  "combo_69880_sparse32k_shifted_beta80_steps2000.json": {
+    "mesh": "69880",
+    "dataset": "data/thingi10k_dev_v1/69880.npz",
+    "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+    "raw_mesh": "data/raw_meshes/69880.stl",
+    "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+    "bank": "sparse32k",
+    "routing": "shifted",
+    "beta": 80.0,
+    "seed": 0,
+    "fps_seed": 2026,
+    "training_steps": 2000,
+    "batch_size": 512,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "device": "cpu",
+    "cpu_threads": 1,
+    "checkpoint_selection": "final_update",
+    "anchor_count": 32768,
+    "active_experts": 4,
+    "retrieved_neighbors": 5,
+    "learned_parameters": 1122413,
+    "key_dimension": 32,
+    "state_dict_bytes": 5282791,
+    "anchor_bank_bytes": 4980736,
+    "setup_seconds": 2.022650749888271,
+    "training_seconds": 10.511572209186852,
+    "validation_mae": 0.0015978820156306028,
+    "test_metrics": {
+      "field_mae": 0.0015398951073431304,
+      "rmse": 0.003079223018274747,
+      "near_mae": 0.0009598762271520702,
+      "outside_mae": 0.001980609775277777,
+      "exterior_p99": 0.012575618028640753,
+      "sign_accuracy": 0.994384765625
+    }
+  },
+  "combo_69880_sparse32k_shifted_beta80_steps20000_best_validation.json": {
+    "mesh": "69880",
+    "dataset": "data/thingi10k_dev_v1/69880.npz",
+    "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+    "raw_mesh": "data/raw_meshes/69880.stl",
+    "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+    "bank": "sparse32k",
+    "routing": "shifted",
+    "beta": 80.0,
+    "seed": 0,
+    "fps_seed": 2026,
+    "training_steps": 20000,
+    "batch_size": 512,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "device": "cpu",
+    "cpu_threads": 1,
+    "checkpoint_selection": "best_validation",
+    "anchor_count": 32768,
+    "active_experts": 4,
+    "retrieved_neighbors": 5,
+    "learned_parameters": 1122413,
+    "key_dimension": 32,
+    "state_dict_bytes": 5282791,
+    "anchor_bank_bytes": 4980736,
+    "normalization": {
+      "center": [
+        0.0,
+        0.0,
+        33.02
+      ],
+      "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+      "max_absolute_normalized_coordinate": 0.8,
+      "original_bounds": [
+        [
+          -28.575,
+          -38.1,
+          0.0
+        ],
+        [
+          28.575,
+          38.1,
+          66.04
+        ]
+      ],
+      "scale": 0.02099737532808399
+    },
+    "setup_seconds": 2.036299124825746,
+    "training_seconds": 86.1888980367221,
+    "selected_step": 17250,
+    "validation_mae": 0.0006473360699601471,
+    "test_metrics": {
+      "field_mae": 0.0006243647030964722,
+      "rmse": 0.0018234078497119982,
+      "near_mae": 0.00041637182134076663,
+      "outside_mae": 0.0007824035479450072,
+      "exterior_p99": 0.006167077720165285,
+      "sign_accuracy": 0.99755859375
+    },
+    "checkpoint": "mia_runs/combo_69880_sparse32k_shifted_beta80_steps20000_best_validation/best.pt",
+    "final_update": {
+      "selected_step": 20000,
+      "validation_mae": 0.0006588983815163374,
+      "test_metrics": {
+        "field_mae": 0.0006348204684814701,
+        "rmse": 0.001760820151591427,
+        "near_mae": 0.000490579483212945,
+        "outside_mae": 0.0007444188282870069,
+        "exterior_p99": 0.004947356507182149,
+        "sign_accuracy": 0.9971923828125
+      },
+      "checkpoint": "mia_runs/combo_69880_sparse32k_shifted_beta80_steps20000_best_validation/final.pt"
+    },
+    "validation_interval": 250,
+    "loss_trajectory": "mia_runs/combo_69880_sparse32k_shifted_beta80_steps20000_best_validation/loss_trajectory.json"
+  },
+  "combo_69880_sparse32k_sparse_steps2000.json": {
+    "mesh": "69880",
+    "dataset": "data/thingi10k_dev_v1/69880.npz",
+    "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+    "raw_mesh": "data/raw_meshes/69880.stl",
+    "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+    "bank": "sparse32k",
+    "routing": "sparse",
+    "beta": null,
+    "seed": 0,
+    "fps_seed": 2026,
+    "training_steps": 2000,
+    "batch_size": 512,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "device": "cpu",
+    "cpu_threads": 1,
+    "checkpoint_selection": "final_update",
+    "anchor_count": 32768,
+    "active_experts": 4,
+    "retrieved_neighbors": 4,
+    "learned_parameters": 1122413,
+    "key_dimension": 32,
+    "state_dict_bytes": 5282791,
+    "anchor_bank_bytes": 4980736,
+    "setup_seconds": 2.6428536656312644,
+    "training_seconds": 11.188907000236213,
+    "validation_mae": 0.0018884920282289386,
+    "test_metrics": {
+      "field_mae": 0.0018139096983931235,
+      "rmse": 0.0037308237152165803,
+      "near_mae": 0.0010301621134585848,
+      "outside_mae": 0.0024094231694808707,
+      "exterior_p99": 0.017104412466287622,
+      "sign_accuracy": 0.99267578125
+    }
+  },
+  "combo_69880_sparse32k_sparse_steps20000_best_validation.json": {
+    "mesh": "69880",
+    "dataset": "data/thingi10k_dev_v1/69880.npz",
+    "dataset_sha256": "8e86f4e21337004d67ecdd045dad7ee607401c054748d1821a8500e7109564b7",
+    "raw_mesh": "data/raw_meshes/69880.stl",
+    "source_sha256": "5eb6d49ae3616d2df43cbe97d5262042d544cf691a16e7cbfc05dc6b6ce5c0af",
+    "bank": "sparse32k",
+    "routing": "sparse",
+    "beta": null,
+    "seed": 0,
+    "fps_seed": 2026,
+    "training_steps": 20000,
+    "batch_size": 512,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "device": "cpu",
+    "cpu_threads": 1,
+    "checkpoint_selection": "best_validation",
+    "anchor_count": 32768,
+    "active_experts": 4,
+    "retrieved_neighbors": 4,
+    "learned_parameters": 1122413,
+    "key_dimension": 32,
+    "state_dict_bytes": 5282791,
+    "anchor_bank_bytes": 4980736,
+    "normalization": {
+      "center": [
+        0.0,
+        0.0,
+        33.02
+      ],
+      "formula": "x_normalized=(x_original-center)*scale; sdf_normalized=sdf_original*scale",
+      "max_absolute_normalized_coordinate": 0.8,
+      "original_bounds": [
+        [
+          -28.575,
+          -38.1,
+          0.0
+        ],
+        [
+          28.575,
+          38.1,
+          66.04
+        ]
+      ],
+      "scale": 0.02099737532808399
+    },
+    "setup_seconds": 2.1582291247323155,
+    "training_seconds": 85.1427982444875,
+    "selected_step": 17500,
+    "validation_mae": 0.0005940526025369763,
+    "test_metrics": {
+      "field_mae": 0.0005797688290538755,
+      "rmse": 0.0016863875502528452,
+      "near_mae": 0.00043401902638270885,
+      "outside_mae": 0.0006905136307827512,
+      "exterior_p99": 0.004942139983177191,
+      "sign_accuracy": 0.99700927734375
+    },
+    "checkpoint": "mia_runs/combo_69880_sparse32k_sparse_steps20000_best_validation/best.pt",
+    "final_update": {
+      "selected_step": 20000,
+      "validation_mae": 0.0007373939733952284,
+      "test_metrics": {
+        "field_mae": 0.0007190638238954387,
+        "rmse": 0.001859336914490207,
+        "near_mae": 0.0004436264690040362,
+        "outside_mae": 0.0009283488774402057,
+        "exterior_p99": 0.006237462460994727,
+        "sign_accuracy": 0.99700927734375
+      },
+      "checkpoint": "mia_runs/combo_69880_sparse32k_sparse_steps20000_best_validation/final.pt"
+    },
+    "validation_interval": 250,
+    "loss_trajectory": "mia_runs/combo_69880_sparse32k_sparse_steps20000_best_validation/loss_trajectory.json"
+  }
+}

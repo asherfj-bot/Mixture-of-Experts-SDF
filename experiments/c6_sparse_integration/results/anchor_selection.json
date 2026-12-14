@@ -1,0 +1,42 @@
+{
+  "report": {
+    "mesh": "69880",
+    "dataset": "data/thingi10k_dev_v1/69880.npz",
+    "steps": 2000,
+    "seed": 0,
+    "anchors": 2048,
+    "neighbors": 4,
+    "routing": "original",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "device": "cpu",
+    "arms": {
+      "random": {
+        "setup_seconds": 0.5809212089516222,
+        "training_seconds": 4.828799959272146,
+        "test_metrics": {
+          "field_mae": 0.0027746288964218685,
+          "rmse": 0.005388448797568065,
+          "near_mae": 0.002346778258080185,
+          "outside_mae": 0.0030997218519137125,
+          "exterior_p99": 0.022504860460758357,
+          "sign_accuracy": 0.98541259765625
+        }
+      },
+      "fps": {
+        "setup_seconds": 0.2744061672128737,
+        "training_seconds": 4.894132915884256,
+        "test_metrics": {
+          "field_mae": 0.002644603835925338,
+          "rmse": 0.004500275913855612,
+          "near_mae": 0.002064925403790877,
+          "outside_mae": 0.0030850598218457657,
+          "exterior_p99": 0.01682080060243608,
+          "sign_accuracy": 0.9873046875
+        }
+      }
+    }
+  },
+  "checkpoint_selection": "final_update",
+  "anchor_seed": 0
+}
